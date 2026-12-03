@@ -6839,6 +6839,23 @@
                                 <i class="fas fa-chart-bar"></i> Buat Laporan
                             </button>
                         </div>
+                        <div id="analisisFilterControls"
+                            style="display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 10px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 13px; color: #334155;">
+                            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <span id="analisisModeBadge"
+                                    style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e0e7ff; color: #1e3a8a;">
+                                    Mode Penilaian: -
+                                </span>
+                                <span id="analisisModeNote" style="color: #475569; font-size: 12.5px;"></span>
+                            </div>
+                            <label id="analisisFilterEssayWrap"
+                                style="display: none; align-items: center; gap: 7px; cursor: pointer; font-weight: 600; color: #1e3c72; user-select: none;">
+                                <input type="checkbox" id="analisisHideInactiveEssay"
+                                    onchange="onToggleHideInactiveEssay()"
+                                    style="width: 16px; height: 16px; accent-color: #1e3c72; cursor: pointer;">
+                                <span>Sembunyikan Kolom Essay &amp; Nilai Gabungan Nonaktif (Hanya PG)</span>
+                            </label>
+                        </div>
                         <div id="analisisSearchFilterRow"
                             style="margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
                             <select id="filterStatusAnalisis" onchange="filterTableAnalisis()"
@@ -6861,23 +6878,6 @@
                                 style="display: none; padding: 10px 14px; background: #64748b; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; white-space: nowrap;">
                                 <i class="fas fa-times"></i> Reset
                             </button>
-                        </div>
-                        <div id="analisisFilterControls"
-                            style="display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 10px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 13px; color: #334155;">
-                            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                                <span id="analisisModeBadge"
-                                    style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e0e7ff; color: #1e3a8a;">
-                                    Mode Penilaian: -
-                                </span>
-                                <span id="analisisModeNote" style="color: #475569; font-size: 12.5px;"></span>
-                            </div>
-                            <label id="analisisFilterEssayWrap"
-                                style="display: none; align-items: center; gap: 7px; cursor: pointer; font-weight: 600; color: #1e3c72; user-select: none;">
-                                <input type="checkbox" id="analisisHideInactiveEssay"
-                                    onchange="onToggleHideInactiveEssay()"
-                                    style="width: 16px; height: 16px; accent-color: #1e3c72; cursor: pointer;">
-                                <span>Sembunyikan Kolom Essay &amp; Nilai Gabungan Nonaktif (Hanya PG)</span>
-                            </label>
                         </div>
                         <div class="table-responsive">
                             <table class="admin-table" style="table-layout: auto; white-space: nowrap;">
@@ -15602,8 +15602,10 @@
                         showNotification(res.message, true);
                         paginationState.analisis.meta = null;
                         paginationState.analisis.header = null;
-                        paginationState.analisis.fullData = null;
-                        paginationState.analisis.data = null;
+                        paginationState.analisis.fullData = [];
+                        paginationState.analisis.data = [];
+                        paginationState.analisis.currentPage = 1;
+                        if (typeof updatePaginationUI === 'function') updatePaginationUI('analisis');
                         const filterCtrl = document.getElementById('analisisFilterControls');
                         if (filterCtrl) filterCtrl.style.display = 'none';
                         document.getElementById('analisisHeader').innerHTML = `<tr><th colspan="100" style="text-align:center; padding: 20px;">${res.message}</th></tr>`;
@@ -16044,9 +16046,11 @@
 
                 if (!data || data.length <= 1) {
                     paginationState.analisis.header = null;
-                    paginationState.analisis.fullData = null;
-                    paginationState.analisis.data = null;
+                    paginationState.analisis.fullData = [];
+                    paginationState.analisis.data = [];
+                    paginationState.analisis.currentPage = 1;
                     tbody.innerHTML = `<tr><td colspan="100" style="text-align:center; padding:20px; font-weight:bold; color:#dc3545;">Belum ada data jawaban siswa untuk mata pelajaran ini.</td></tr>`;
+                    updatePaginationUI('analisis');
                     return;
                 }
                 paginationState.analisis.header = data[0];
@@ -17036,10 +17040,12 @@
                         paginationState.rekap.fullData = [];
                         paginationState.rekap.header = [];
                         paginationState.rekap.data = [];
+                        paginationState.rekap.currentPage = 1;
                         window.currentRekapData = null;
                         document.getElementById('rekapHeader').innerHTML = `<tr><th style="text-align:center; padding: 20px;">${res.message}</th></tr>`;
                         document.getElementById('rekapBody').innerHTML = '';
                         document.getElementById('btnExportRekap').style.display = 'none';
+                        if (typeof updatePaginationUI === 'function') updatePaginationUI('rekap');
 
                     }
                 })
