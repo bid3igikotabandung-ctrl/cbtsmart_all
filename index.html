@@ -574,6 +574,435 @@
             color: #f1f5f9 !important;
         }
 
+        html[data-theme="dark"] #gasServerLinkWrap button {
+            color: #cbd5e1 !important;
+            border-color: #64748b !important;
+        }
+
+        /* Dark backdrop tint on wallpaper without affecting fixed app overlays */
+        html[data-theme="dark"] body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.56);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Portal Card (#portalCard - Pemilihan Mapel & Cek Nilai) Light & Dark Theme */
+        html:not([data-theme="dark"]) #portalCard.login-container {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border: 1px solid rgba(15, 23, 42, 0.12) !important;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.18) !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .logo-area {
+            background: linear-gradient(145deg, rgba(238, 242, 255, 0.95) 0%, rgba(224, 231, 255, 0.90) 100%) !important;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.10) !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .logo-area h2 {
+            color: #0f172a !important;
+            text-shadow: none !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .logo-area p {
+            color: #334155 !important;
+            text-shadow: none !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard #portalNamaSiswa {
+            color: #1e3a8a !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .portal-tabs {
+            background: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .portal-tab-btn {
+            color: #475569 !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .portal-tab-btn:hover:not(.active) {
+            color: #0f172a !important;
+            background: rgba(255, 255, 255, 0.65) !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .portal-tab-btn.active {
+            background: #2563eb !important;
+            color: #ffffff !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .input-group label {
+            color: #0f172a !important;
+            text-shadow: none !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .input-group i {
+            color: #475569 !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .input-group input,
+        html:not([data-theme="dark"]) #portalCard .input-group select {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border: 1.5px solid #cbd5e1 !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .input-group input::placeholder {
+            color: #64748b !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .input-group select option {
+            background: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .input-group select option:disabled {
+            background: #f8fafc !important;
+            color: #94a3b8 !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard .input-group input:focus,
+        html:not([data-theme="dark"]) #portalCard .input-group select:focus {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #4f46e5 !important;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16) !important;
+        }
+
+        html:not([data-theme="dark"]) #portalCard #portalPanelNilai .login-btn[title="Muat ulang daftar mapel"] {
+            background: #e2e8f0 !important;
+            color: #1e293b !important;
+        }
+
+        html[data-theme="dark"] #portalCard.login-container {
+            background: rgba(15, 23, 42, 0.88) !important;
+            border: 1px solid rgba(148, 163, 184, 0.28) !important;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .logo-area {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.90) 0%, rgba(15, 23, 42, 0.95) 100%) !important;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .logo-area h2 {
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] #portalCard .logo-area p {
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme="dark"] #portalCard #portalNamaSiswa {
+            color: #93c5fd !important;
+        }
+
+        html[data-theme="dark"] #portalCard .portal-tabs {
+            background: rgba(30, 41, 59, 0.88) !important;
+            border-color: rgba(148, 163, 184, 0.25) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .portal-tab-btn {
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme="dark"] #portalCard .portal-tab-btn.active {
+            background: rgba(99, 102, 241, 0.45) !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] #portalCard .input-group label {
+            color: #f1f5f9 !important;
+        }
+
+        html[data-theme="dark"] #portalCard .input-group i {
+            color: #94a3b8 !important;
+        }
+
+        html[data-theme="dark"] #portalCard .input-group input,
+        html[data-theme="dark"] #portalCard .input-group select {
+            background: rgba(30, 41, 59, 0.92) !important;
+            color: #f8fafc !important;
+            border-color: #475569 !important;
+        }
+
+        html[data-theme="dark"] #portalCard .input-group input::placeholder {
+            color: #94a3b8 !important;
+        }
+
+        html[data-theme="dark"] #portalCard .input-group select option {
+            background: #1e293b !important;
+            color: #f8fafc !important;
+        }
+
+        html[data-theme="dark"] #portalCard .input-group input:focus,
+        html[data-theme="dark"] #portalCard .input-group select:focus {
+            background: rgba(30, 41, 59, 1) !important;
+            color: #ffffff !important;
+            border-color: #818cf8 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .student-score-result {
+            background: var(--bg-surface) !important;
+            color: var(--text-primary) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .student-score-result div[style*="color:#0f172a"],
+        html[data-theme="dark"] #portalCard .student-score-result div[style*="color:#334155"],
+        html[data-theme="dark"] #portalCard .student-score-result div[style*="color:#1e3a8a"] {
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .student-score-result div[style*="color:#64748b"],
+        html[data-theme="dark"] #portalCard .student-score-result div[style*="color:#475569"] {
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .score-summary-box:not(.total) {
+            background: var(--bg-surface-2) !important;
+            border-color: var(--border-color) !important;
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .score-summary-box:not(.total) .score-summary-val {
+            color: #93c5fd !important;
+        }
+
+        html[data-theme="dark"] #portalCard .score-breakdown-table th {
+            background: var(--bg-surface-2) !important;
+            color: var(--text-primary) !important;
+            border-bottom-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .score-breakdown-table td {
+            color: var(--text-secondary) !important;
+            border-bottom-color: var(--border-subtle) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .score-breakdown-table td:first-child {
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .score-integrity-banner.clean {
+            background: rgba(16, 185, 129, 0.18) !important;
+            color: #6ee7b7 !important;
+            border-color: rgba(16, 185, 129, 0.4) !important;
+        }
+
+        html[data-theme="dark"] #portalCard .score-integrity-banner.cheat {
+            background: rgba(239, 68, 68, 0.2) !important;
+            color: #fca5a5 !important;
+            border-color: rgba(239, 68, 68, 0.4) !important;
+        }
+
+        /* Petunjuk, Foto & Camera Card (#petunjukCard) Light & Dark Theme */
+        html:not([data-theme="dark"]) #petunjukCard.petunjuk-card-2col {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border: 1px solid rgba(15, 23, 42, 0.12) !important;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.18) !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-left-col {
+            background: linear-gradient(145deg, rgba(238, 242, 255, 0.95) 0%, rgba(224, 231, 255, 0.90) 100%) !important;
+            border-right: 1px solid rgba(15, 23, 42, 0.10) !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-left-col .school-badge-pill {
+            background: rgba(79, 70, 229, 0.10) !important;
+            border-color: rgba(79, 70, 229, 0.28) !important;
+            color: #1e3a8a !important;
+            box-shadow: none !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-left-col .school-badge-pill i {
+            color: #d97706 !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-logo-box {
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(224, 231, 255, 0.72) 100%) !important;
+            border-color: rgba(79, 70, 229, 0.35) !important;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.15) !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-student-name {
+            color: #0f172a !important;
+            text-shadow: none !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-student-class {
+            background: rgba(79, 70, 229, 0.12) !important;
+            border-color: rgba(79, 70, 229, 0.28) !important;
+            color: #1e3a8a !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-left-info h2 {
+            color: #0f172a !important;
+            text-shadow: none !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-mapel-badge {
+            background: rgba(37, 99, 235, 0.12) !important;
+            border-color: rgba(37, 99, 235, 0.32) !important;
+            color: #1e3a8a !important;
+            box-shadow: none !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-mapel-badge i {
+            color: #2563eb !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-reminder {
+            color: #334155 !important;
+            text-shadow: none !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-security-badge {
+            color: #475569 !important;
+            text-shadow: none !important;
+        }
+
+        html:not([data-theme="dark"]) #petunjukCard .petunjuk-security-badge i {
+            color: #2563eb !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard.petunjuk-card-2col {
+            background: rgba(15, 23, 42, 0.90) !important;
+            border: 1px solid rgba(148, 163, 184, 0.28) !important;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55) !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard .petunjuk-left-col {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%) !important;
+            border-right: 1px solid rgba(148, 163, 184, 0.22) !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard .petunjuk-camera-card {
+            background: var(--bg-surface-2) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard .petunjuk-camera-card.is-ready {
+            background: rgba(16, 185, 129, 0.14) !important;
+            border-color: #22c55e !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard .petunjuk-camera-card.is-error {
+            background: rgba(239, 68, 68, 0.16) !important;
+            border-color: #ef4444 !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard .petunjuk-camera-status {
+            background: var(--bg-surface-3) !important;
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard .petunjuk-camera-status.ready {
+            background: rgba(16, 185, 129, 0.22) !important;
+            color: #6ee7b7 !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard .petunjuk-camera-status.error {
+            background: rgba(239, 68, 68, 0.24) !important;
+            color: #fca5a5 !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard .petunjuk-camera-hint {
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard .petunjuk-camera-btn {
+            background: var(--accent) !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] #petunjukCard .petunjuk-camera-btn:hover {
+            background: var(--accent-hover) !important;
+        }
+
+        /* Hasil Card (#hasilCard) Light & Dark Theme */
+        html:not([data-theme="dark"]) #hasilCard.login-container {
+            background: rgba(255, 255, 255, 0.92) !important;
+            border: 1px solid rgba(15, 23, 42, 0.12) !important;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.18) !important;
+        }
+
+        html:not([data-theme="dark"]) #hasilCard .logo-area {
+            background: linear-gradient(145deg, rgba(238, 242, 255, 0.95) 0%, rgba(224, 231, 255, 0.90) 100%) !important;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.10) !important;
+        }
+
+        html:not([data-theme="dark"]) #hasilCard #hasilCardTitle {
+            color: #0f172a !important;
+            text-shadow: none !important;
+        }
+
+        html[data-theme="dark"] #hasilCard.login-container {
+            background: rgba(15, 23, 42, 0.90) !important;
+            border: 1px solid rgba(148, 163, 184, 0.28) !important;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55) !important;
+        }
+
+        html[data-theme="dark"] #hasilCard .logo-area {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.90) 0%, rgba(15, 23, 42, 0.95) 100%) !important;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
+        }
+
+        html[data-theme="dark"] #hasilCard .hasil-container {
+            background: var(--bg-surface) !important;
+            color: var(--text-primary) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #hasilCard #hasilHiddenSection h3 {
+            color: #93c5fd !important;
+        }
+
+        html[data-theme="dark"] #hasilCard #hasilHiddenSection p {
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] #hasilCard #motivasiText {
+            background: var(--bg-surface-2) !important;
+            color: var(--text-secondary) !important;
+            border-left-color: var(--accent) !important;
+        }
+
+        html[data-theme="dark"] #hasilCard #hasilScoreSection div[style*="background: #e8f5e9"] {
+            background: rgba(16, 185, 129, 0.16) !important;
+            border-color: rgba(16, 185, 129, 0.4) !important;
+        }
+
+        html[data-theme="dark"] #hasilCard #hasilScoreSection div[style*="color: #2e7d32"],
+        html[data-theme="dark"] #hasilCard #hasilJumlahBenar {
+            color: #6ee7b7 !important;
+        }
+
+        html[data-theme="dark"] #hasilCard #hasilScoreSection div[style*="background: #ffebee"] {
+            background: rgba(239, 68, 68, 0.18) !important;
+            border-color: rgba(239, 68, 68, 0.4) !important;
+        }
+
+        html[data-theme="dark"] #hasilCard #hasilScoreSection div[style*="color: #c62828"],
+        html[data-theme="dark"] #hasilCard #hasilJumlahSalah {
+            color: #fca5a5 !important;
+        }
+
+        html[data-theme="dark"] #hasilCard #hasilScoreSection div[style*="background: #fff8e1"] {
+            background: rgba(245, 158, 11, 0.18) !important;
+            border-color: rgba(245, 158, 11, 0.4) !important;
+        }
+
+        html[data-theme="dark"] #hasilCard #hasilScoreSection div[style*="color: #f57f17"],
+        html[data-theme="dark"] #hasilCard #hasilJumlahKosong {
+            color: #fcd34d !important;
+        }
+
         /* Dark Mode Harmonious High-Contrast Overrides */
         html[data-theme="dark"] #adminCard {
             background: var(--bg-app) !important;
@@ -715,9 +1144,96 @@
             color: var(--text-primary) !important;
         }
 
-        html[data-theme="dark"] .admin-main-inner p,
-        html[data-theme="dark"] .admin-main-inner span:not(.sidebar-pill-badge) {
-            color: var(--text-secondary);
+        html[data-theme="dark"] .admin-main-inner p:not(.dh-print-sheet p):not(#baPrintSheet p),
+        html[data-theme="dark"] .admin-main-inner small,
+        html[data-theme="dark"] .admin-main-inner span:not(.sidebar-pill-badge):not([id^="token-text-"]) {
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] .admin-main-inner span[style*="color: #0f172a"],
+        html[data-theme="dark"] .admin-main-inner span[style*="color: #1e293b"],
+        html[data-theme="dark"] .admin-main-inner span[style*="color: #4f46e5"] {
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] .admin-main-inner span[style*="color: #b45309"] {
+            color: #fcd34d !important;
+        }
+
+        html[data-theme="dark"] .admin-main-inner span[style*="color: #15803d"] {
+            color: #6ee7b7 !important;
+        }
+
+        html[data-theme="dark"] #analisisModeBadge {
+            background: rgba(99, 102, 241, 0.22) !important;
+            color: #c7d2fe !important;
+        }
+
+        html[data-theme="dark"] .pagination-controls {
+            background: var(--bg-surface) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] .pagination-controls button {
+            background: var(--bg-surface-2) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] .pagination-controls button:not(:disabled):hover {
+            background: var(--accent) !important;
+            color: #ffffff !important;
+            border-color: var(--accent) !important;
+        }
+
+        html[data-theme="dark"] .pagination-controls button:disabled {
+            background: var(--bg-surface-2) !important;
+            color: var(--text-muted) !important;
+            border-color: var(--border-subtle) !important;
+        }
+
+        html[data-theme="dark"] .pagination-controls span {
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] #activityLogList li {
+            border-bottom-color: var(--border-subtle) !important;
+        }
+
+        html[data-theme="dark"] #activityLogList li div[style*="background: #f8f9fa"] {
+            background: var(--bg-surface-2) !important;
+        }
+
+        html[data-theme="dark"] #activityLogList li div[style*="color: #333"] {
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #activityLogList li div[style*="color: #555"] {
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] #activityLogList li div[style*="color: #888"] {
+            color: var(--text-muted) !important;
+        }
+
+        html[data-theme="dark"] #adminTabTutorial .progress-label,
+        html[data-theme="dark"] #adminTabTutorial .content-text,
+        html[data-theme="dark"] #adminTabTutorial .content-text li,
+        html[data-theme="dark"] #adminTabTutorial .content-text p {
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] #adminTabTutorial .content-text h3,
+        html[data-theme="dark"] #adminTabTutorial .content-header h2 {
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #adminTabTutorial .content-header {
+            border-bottom-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #adminTabTutorial .progress-bar-bg {
+            background: var(--bg-surface-3) !important;
         }
 
         html[data-theme="dark"] #activeExamsFilterBar,
@@ -817,10 +1333,69 @@
             color: var(--text-secondary) !important;
         }
 
-        html[data-theme="dark"] .modal-overlay div[style*="background: #eef2ff"] {
+        html[data-theme="dark"] .modal-overlay div[style*="background: #eef2ff"],
+        html[data-theme="dark"] .modal-overlay div[style*="background: #e8f4fd"] {
             background: rgba(99, 102, 241, 0.16) !important;
             border-color: rgba(99, 102, 241, 0.35) !important;
             color: #e0e7ff !important;
+        }
+
+        html[data-theme="dark"] .modal-overlay div[style*="background: #f8f9fa"],
+        html[data-theme="dark"] .modal-overlay div[style*="background: #f9f9f9"],
+        html[data-theme="dark"] .modal-overlay div[style*="background: #f4f7f6"],
+        html[data-theme="dark"] .modal-overlay div[style*="background: #f8fbff"] {
+            background: var(--bg-surface-2) !important;
+            border-color: var(--border-color) !important;
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] .modal-overlay small,
+        html[data-theme="dark"] .modal-overlay div[style*="color: #555"],
+        html[data-theme="dark"] .modal-overlay div[style*="color: #475569"] {
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] .modal-overlay div[style*="color: #1e3c72"] {
+            color: #93c5fd !important;
+        }
+
+        html[data-theme="dark"] .modal-overlay button[style*="background: #e0e0e0"],
+        html[data-theme="dark"] .modal-overlay button[style*="background: #f1f3f5"] {
+            background: var(--bg-surface-3) !important;
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #modalUnlockToken #unlockTokenMessage {
+            background: rgba(239, 68, 68, 0.16) !important;
+            color: #fecaca !important;
+            border-left-color: #f87171 !important;
+        }
+
+        html[data-theme="dark"] #modalFormSoal #quill-shared-toolbar {
+            background: var(--bg-surface-3) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #modalMathEditor .math-toolbar {
+            background: var(--bg-surface-2) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #modalMathEditor .math-btn {
+            background: var(--bg-surface-3) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #modalMathEditor .math-btn:hover {
+            background: var(--accent) !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] #modalMathEditor math-field {
+            background: var(--input-bg) !important;
+            color: var(--input-text) !important;
+            border-color: var(--border-color) !important;
         }
 
         html[data-theme="dark"] .ujian-container,
@@ -841,6 +1416,15 @@
             color: var(--text-primary) !important;
         }
 
+        html[data-theme="dark"] .petunjuk-right-header {
+            border-bottom-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] .petunjuk-header-title i {
+            background: rgba(99, 102, 241, 0.22) !important;
+            color: #a5b4fc !important;
+        }
+
         html[data-theme="dark"] .petunjuk-right-col p,
         html[data-theme="dark"] .petunjuk-right-col span {
             color: var(--text-secondary) !important;
@@ -849,6 +1433,165 @@
         html[data-theme="dark"] .petunjuk-list li {
             background: var(--bg-surface-2) !important;
             border-color: var(--border-color) !important;
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] .petunjuk-list li.petunjuk-warning-item {
+            background: rgba(245, 158, 11, 0.14) !important;
+            border-color: rgba(245, 158, 11, 0.35) !important;
+        }
+
+        html[data-theme="dark"] .petunjuk-list li.petunjuk-danger-item {
+            background: rgba(239, 68, 68, 0.16) !important;
+            border-color: rgba(239, 68, 68, 0.38) !important;
+        }
+
+        html[data-theme="dark"] .petunjuk-icon-wrap {
+            background: rgba(56, 189, 248, 0.18) !important;
+            color: #7dd3fc !important;
+        }
+
+        html[data-theme="dark"] .petunjuk-icon-wrap.warning {
+            background: rgba(245, 158, 11, 0.22) !important;
+            color: #fcd34d !important;
+        }
+
+        html[data-theme="dark"] .petunjuk-icon-wrap.danger {
+            background: rgba(239, 68, 68, 0.22) !important;
+            color: #fca5a5 !important;
+        }
+
+        /* Soal Page (#soalCard) Complete Dark Mode Coverage */
+        html[data-theme="dark"] .info-bobot {
+            border-top-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] .info-bobot-item {
+            background: var(--bg-surface-2) !important;
+            color: var(--text-secondary) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] .zoom-controls button:not(.mobile-jump-btn) {
+            background: var(--bg-surface-3) !important;
+            color: var(--text-primary) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] .pdf-section > p {
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] #soalSatuanSection {
+            background: var(--bg-surface) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #soalSatuanSection > div:first-child {
+            color: #93c5fd !important;
+            border-bottom-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #teksSoalSatuan {
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #soalContainer .soal-header h3 i {
+            color: #818cf8 !important;
+        }
+
+        html[data-theme="dark"] #soalContainer textarea,
+        html[data-theme="dark"] #soalContainer input[type="text"] {
+            background: var(--input-bg) !important;
+            color: var(--input-text) !important;
+            border-color: var(--input-border) !important;
+        }
+
+        html[data-theme="dark"] #soalContainer textarea::placeholder,
+        html[data-theme="dark"] #soalContainer input[type="text"]::placeholder {
+            color: var(--text-muted) !important;
+        }
+
+        html[data-theme="dark"] #soalContainer div[style*="background: #ffffff"] {
+            background: var(--bg-surface-2) !important;
+            border-color: var(--border-color) !important;
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #soalContainer div[style*="background:#e8f4fd"],
+        html[data-theme="dark"] #soalContainer div[style*="background: #e8f4fd"] {
+            background: rgba(59, 130, 246, 0.16) !important;
+            border-left-color: #60a5fa !important;
+        }
+
+        html[data-theme="dark"] #soalContainer div[style*="background:#e8f4fd"] p,
+        html[data-theme="dark"] #soalContainer div[style*="background: #e8f4fd"] p {
+            color: #dbeafe !important;
+        }
+
+        html[data-theme="dark"] #soalContainer .opsi-container {
+            background: var(--bg-surface-2) !important;
+            border-color: var(--border-color) !important;
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #soalContainer .opsi-container[style*="#e8f4fd"],
+        html[data-theme="dark"] #soalContainer .opsi-container:has(input:checked) {
+            background: rgba(59, 130, 246, 0.22) !important;
+            border-color: #60a5fa !important;
+        }
+
+        .benar-salah-container table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        html[data-theme="dark"] #soalContainer .benar-salah-container table th,
+        html[data-theme="dark"] #soalContainer .menjodohkan-container table th {
+            background: var(--bg-surface-2) !important;
+            color: #93c5fd !important;
+            border-bottom-color: var(--accent) !important;
+        }
+
+        html[data-theme="dark"] #soalContainer .benar-salah-container table tr,
+        html[data-theme="dark"] #soalContainer .menjodohkan-container table tr {
+            border-bottom-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #soalContainer .benar-salah-container table tbody tr:hover,
+        html[data-theme="dark"] #soalContainer .menjodohkan-container table tbody tr:hover {
+            background: rgba(99, 102, 241, 0.10) !important;
+        }
+
+        html[data-theme="dark"] #soalContainer .benar-salah-container table td,
+        html[data-theme="dark"] #soalContainer .menjodohkan-container table td {
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #soalContainer p {
+            color: var(--text-secondary) !important;
+        }
+
+        html[data-theme="dark"] #calculatorWidget {
+            background: var(--bg-surface) !important;
+            border-color: var(--border-color) !important;
+            color: var(--text-primary) !important;
+        }
+
+        html[data-theme="dark"] #calculatorWidget #calcDisplay {
+            background: var(--input-bg) !important;
+            color: var(--input-text) !important;
+            border-color: var(--input-border) !important;
+        }
+
+        html[data-theme="dark"] #calculatorWidget .calc-btn:not(.btn-op):not(.btn-del):not(.btn-equal) {
+            background: var(--bg-surface-2) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] #calculatorWidget .calc-btn:not(.btn-op):not(.btn-del):not(.btn-equal):hover {
+            background: var(--bg-surface-3) !important;
         }
 
         html[data-theme="dark"] .ql-toolbar.ql-snow {
@@ -934,6 +1677,8 @@
 
         /* Login Card */
         .login-container {
+            position: relative;
+            z-index: 1;
             width: 100%;
             max-width: 450px;
             background: rgba(255, 255, 255, 0.15);
@@ -1939,6 +2684,16 @@
                 border-right: none;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.22);
                 padding: 30px 20px;
+            }
+
+            html:not([data-theme="dark"]) #petunjukCard .petunjuk-left-col {
+                border-right: none !important;
+                border-bottom: 1px solid rgba(15, 23, 42, 0.10) !important;
+            }
+
+            html[data-theme="dark"] #petunjukCard .petunjuk-left-col {
+                border-right: none !important;
+                border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
             }
 
             .petunjuk-right-col {
@@ -4590,6 +5345,7 @@
 
             const pairs = [
                 ['adminThemeIcon', 'adminThemeLabel', isDark ? 'Terang' : 'Gelap'],
+                ['examThemeIcon', 'examThemeLabel', isDark ? 'Terang' : 'Gelap'],
                 ['floatingThemeIcon', 'floatingThemeLabel', isDark ? 'Mode Terang' : 'Mode Gelap']
             ];
             pairs.forEach(([iconId, labelId, labelText]) => {
@@ -4604,6 +5360,9 @@
                 Chart.defaults.borderColor = isDark ? 'rgba(148, 163, 184, 0.18)' : 'rgba(148, 163, 184, 0.25)';
                 if (window.lastDashboardStats && typeof updateAdminCharts === 'function') {
                     try { updateAdminCharts(window.lastDashboardStats); } catch (e) { }
+                }
+                if (window.activeExamsData && typeof renderFilteredActiveExams === 'function') {
+                    try { renderFilteredActiveExams(); } catch (e) { }
                 }
             }
         }
@@ -4639,6 +5398,10 @@
                 saved = localStorage.getItem('cbt_theme') || 'light';
             } catch (e) { }
             applyTheme(saved);
+            document.addEventListener('DOMContentLoaded', function () {
+                const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                applyTheme(current);
+            });
         })();
 
         const DEFAULT_CHEAT_TTS_PHRASES = [
@@ -7885,10 +8648,15 @@
                         alt="Logo">
                     <h3><span id="mapelNameSpan">Ujian</span> - <span id="namaSiswaSpan"></span></h3>
                 </div>
-                <div style="display: flex; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                     <div id="activeUsersUI" class="avatar-group" title="Siswa Online">
                         <!-- Avatars render here -->
                     </div>
+                    <button id="examThemeToggleBtn" type="button" class="theme-toggle-btn" onclick="toggleTheme()"
+                        title="Ganti Tema Terang / Gelap">
+                        <i class="fas fa-moon" id="examThemeIcon"></i>
+                        <span id="examThemeLabel">Gelap</span>
+                    </button>
                     <div class="timer" id="timer">
                         <i class="fas fa-hourglass-half"></i>
                         <span id="timerDisplay">90:00</span>
@@ -8368,19 +9136,21 @@
                             const petunjukJmlSoal = document.getElementById('petunjukJmlSoal');
                             if (petunjukJmlSoal) petunjukJmlSoal.textContent = jmlText;
 
-                            let formatText = '<i class="fas fa-marker"></i> Format soal: ';
+                            let formatDesc = '';
                             if (countIS === totalSoal) {
-                                formatText += 'Isian Singkat (Poin Keseluruhan 100%)';
+                                formatDesc = 'Isian Singkat (Poin Keseluruhan 100%)';
                             } else if (countPGActual === totalSoal) {
-                                formatText += 'Pilihan Ganda (Poin Keseluruhan 100%)';
+                                formatDesc = 'Pilihan Ganda (Poin Keseluruhan 100%)';
                             } else {
-                                formatText += 'Campuran / Sesuai Konfigurasi';
+                                formatDesc = 'Campuran / Sesuai Konfigurasi';
                             }
                             if (essay > 0 && !selectedMapel.konfigurasiSoal) {
-                                formatText += ' & Essay (Dinilai Manual)';
+                                formatDesc += ' & Essay (Dinilai Manual)';
                             }
                             const petunjukFormatSoal = document.getElementById('petunjukFormatSoal');
-                            if (petunjukFormatSoal) petunjukFormatSoal.innerHTML = formatText;
+                            if (petunjukFormatSoal) {
+                                petunjukFormatSoal.innerHTML = `<div class="petunjuk-icon-wrap"><i class="fas fa-marker"></i></div><div class="petunjuk-item-text"><strong>Format Soal</strong><span>${formatDesc}</span></div>`;
+                            }
 
                             const petunjukPengiriman = document.getElementById('petunjukPengirimanJawaban');
                             if (petunjukPengiriman) {
@@ -9909,18 +10679,112 @@
         }
 
         // ==================== FUNGSI LOCAL STORAGE (RESUME) ====================
-        function getStorageKey() {
+        function getLegacyStorageKey() {
             if (!currentUser || !window.activeMapel) return null;
             return `cbt_state_${currentUser}_${window.activeMapel.nama}`;
+        }
+
+        function getStorageKey() {
+            if (!currentUser || !window.activeMapel) return null;
+            const kelasPart = (window.activeMapel.kelas || '').toString().trim();
+            return `cbt_state_${currentUser}_${window.activeMapel.nama}_${kelasPart}`;
+        }
+
+        function getOriginalQuestionNumber(displayIndex) {
+            const m = window.activeMapel || {};
+            if (m.tipeTampilan === 'Soal Satuan' && Array.isArray(window.daftarSoalSatuan) && window.daftarSoalSatuan.length > 0) {
+                const origIdx = Array.isArray(window.urutanSoalAcak) ? window.urutanSoalAcak[displayIndex] : displayIndex;
+                if (origIdx !== undefined && origIdx >= 0 && origIdx < window.daftarSoalSatuan.length) {
+                    const soalObj = window.daftarSoalSatuan[origIdx];
+                    const parsedNo = soalObj && soalObj.no !== undefined && soalObj.no !== '' ? parseInt(soalObj.no, 10) : NaN;
+                    return (!isNaN(parsedNo) && parsedNo > 0) ? parsedNo : (origIdx + 1);
+                }
+            }
+            return displayIndex + 1;
+        }
+
+        function isValidShufflePermutation(order, length) {
+            if (!Array.isArray(order) || order.length !== length) return false;
+            const seen = new Set();
+            for (let i = 0; i < length; i++) {
+                const v = order[i];
+                if (!Number.isInteger(v) || v < 0 || v >= length || seen.has(v)) return false;
+                seen.add(v);
+            }
+            return seen.size === length;
+        }
+
+        function buildJawabanSubmissionPayload(rawJawaban, mapelObj) {
+            const m = mapelObj || window.activeMapel || null;
+            const list = Array.isArray(rawJawaban) ? rawJawaban.map(j => (j !== undefined && j !== null && j !== '') ? j : null) : [];
+            const isSoalSatuan = Boolean(m && m.tipeTampilan === 'Soal Satuan');
+            if (!isSoalSatuan) {
+                return {
+                    isSoalSatuan: false,
+                    jawabanDetail: list,
+                    jawabanByNo: null
+                };
+            }
+
+            const jawabanByNo = {};
+            const orderedJawabanDetail = [];
+            const hasDaftar = Array.isArray(window.daftarSoalSatuan) && window.daftarSoalSatuan.length > 0;
+            const mappedLen = hasDaftar
+                ? (Array.isArray(window.urutanSoalAcak) ? Math.min(list.length, window.urutanSoalAcak.length) : Math.min(list.length, window.daftarSoalSatuan.length))
+                : 0;
+
+            if (hasDaftar && mappedLen > 0) {
+                for (let displayIdx = 0; displayIdx < mappedLen; displayIdx++) {
+                    const origNo = getOriginalQuestionNumber(displayIdx);
+                    const ans = list[displayIdx] !== undefined ? list[displayIdx] : null;
+                    jawabanByNo[String(origNo)] = ans;
+                    if (origNo >= 1) {
+                        orderedJawabanDetail[origNo - 1] = ans;
+                    }
+                }
+                for (let k = mappedLen; k < list.length; k++) {
+                    if (orderedJawabanDetail[k] === undefined) {
+                        orderedJawabanDetail[k] = list[k];
+                    }
+                }
+            } else if (Array.isArray(window.urutanSoalAcak)) {
+                for (let i = 0; i < window.urutanSoalAcak.length; i++) {
+                    const originalIdx = window.urutanSoalAcak[i];
+                    const ans = list[i] !== undefined ? list[i] : null;
+                    orderedJawabanDetail[originalIdx] = ans;
+                    jawabanByNo[String(originalIdx + 1)] = ans;
+                }
+            } else {
+                for (let i = 0; i < list.length; i++) {
+                    orderedJawabanDetail[i] = list[i];
+                    jawabanByNo[String(i + 1)] = list[i];
+                }
+            }
+
+            return {
+                isSoalSatuan: true,
+                jawabanDetail: orderedJawabanDetail,
+                jawabanByNo: jawabanByNo
+            };
         }
 
         function saveStateLocally() {
             const key = getStorageKey();
             if (!key) return;
+            const m = window.activeMapel || {};
+            const isSoalSatuan = m.tipeTampilan === 'Soal Satuan';
+            let jawabanByNo = null;
+            if (isSoalSatuan && Array.isArray(window.daftarSoalSatuan) && window.daftarSoalSatuan.length > 0) {
+                jawabanByNo = buildJawabanSubmissionPayload(jawaban, m).jawabanByNo;
+            } else if (isSoalSatuan && window.__loadedJawabanByNo) {
+                jawabanByNo = window.__loadedJawabanByNo;
+            }
             const state = {
                 jawaban: jawaban,
+                jawabanByNo: jawabanByNo,
+                acakSoalMode: isSoalSatuan ? (m.acakSoal || 'Ya') : 'Tidak',
                 waktuTersisa: waktuTersisa,
-                urutanSoalAcak: window.urutanSoalAcak || null,
+                urutanSoalAcak: (isSoalSatuan && Array.isArray(window.urutanSoalAcak)) ? window.urutanSoalAcak : null,
                 timestamp: Date.now()
             };
             localStorage.setItem(key, JSON.stringify(state));
@@ -9935,8 +10799,11 @@
 
         function loadStateLocally() {
             const key = getStorageKey();
+            const legacyKey = getLegacyStorageKey();
             if (!key) return false;
-            const savedStr = localStorage.getItem(key);
+            const savedStr = localStorage.getItem(key) || (legacyKey ? localStorage.getItem(legacyKey) : null);
+            window.__loadedJawabanByNo = null;
+            window.__loadedAcakSoalMode = null;
             if (savedStr) {
                 try {
                     const state = JSON.parse(savedStr);
@@ -9951,6 +10818,12 @@
                         if (state.urutanSoalAcak && Array.isArray(state.urutanSoalAcak)) {
                             window.urutanSoalAcak = state.urutanSoalAcak;
                         }
+                        if (state.jawabanByNo && typeof state.jawabanByNo === 'object') {
+                            window.__loadedJawabanByNo = state.jawabanByNo;
+                        }
+                        if (state.acakSoalMode) {
+                            window.__loadedAcakSoalMode = state.acakSoalMode;
+                        }
                         return true;
                     } else {
                         clearStateLocally();
@@ -9964,9 +10837,11 @@
 
         function clearStateLocally() {
             const key = getStorageKey();
-            if (key) {
-                localStorage.removeItem(key);
-            }
+            const legacyKey = getLegacyStorageKey();
+            if (key) localStorage.removeItem(key);
+            if (legacyKey && legacyKey !== key) localStorage.removeItem(legacyKey);
+            window.__loadedJawabanByNo = null;
+            window.__loadedAcakSoalMode = null;
         }
 
         function updateProgress() {
@@ -11027,19 +11902,36 @@
                             .withSuccessHandler(function (res) {
                                 if (res && res.success && Array.isArray(res.data)) {
                                     window.daftarSoalSatuan = res.data;
-                                    if (m.acakSoal !== 'Tidak') {
-                                        if (!loaded || !Array.isArray(window.urutanSoalAcak) || window.urutanSoalAcak.length !== res.data.length) {
+                                    const shouldShuffle = m.acakSoal !== 'Tidak';
+                                    const savedOrderValid = loaded && isValidShufflePermutation(window.urutanSoalAcak, res.data.length);
+
+                                    if (shouldShuffle) {
+                                        if (!savedOrderValid) {
                                             const indices = res.data.map((_, idx) => idx);
                                             for (let i = indices.length - 1; i > 0; i--) {
                                                 const j = Math.floor(Math.random() * (i + 1));
                                                 [indices[i], indices[j]] = [indices[j], indices[i]];
                                             }
                                             window.urutanSoalAcak = indices;
-                                            saveStateLocally();
                                         }
                                     } else {
                                         window.urutanSoalAcak = null;
                                     }
+
+                                    // Rekonsiliasi jawaban tersimpan berdasarkan Nomor Soal Asli agar tidak bergeser saat resume / ubah acak
+                                    if (loaded && window.__loadedJawabanByNo && typeof window.__loadedJawabanByNo === 'object') {
+                                        const rebuilt = new Array(totalSoal).fill(null);
+                                        for (let displayIdx = 0; displayIdx < res.data.length && displayIdx < totalSoal; displayIdx++) {
+                                            const origNo = getOriginalQuestionNumber(displayIdx);
+                                            if (Object.prototype.hasOwnProperty.call(window.__loadedJawabanByNo, String(origNo))) {
+                                                rebuilt[displayIdx] = window.__loadedJawabanByNo[String(origNo)];
+                                            }
+                                        }
+                                        jawaban = rebuilt;
+                                    }
+                                    window.__loadedJawabanByNo = null;
+                                    saveStateLocally();
+
                                     renderNavigasiSoal();
                                     renderSoal();
                                     updateProgress();
@@ -11057,6 +11949,9 @@
                         updateProgress();
                     }
                 } else {
+                    window.daftarSoalSatuan = null;
+                    window.urutanSoalAcak = null;
+                    window.__loadedJawabanByNo = null;
                     if (soalSatuanSection) soalSatuanSection.style.display = 'none';
                     if (pdfSection) pdfSection.style.display = 'flex';
                     const pdfFrame = document.getElementById('pdfFrame');
@@ -11196,15 +12091,16 @@
                 }
             }
             const hasConfig = m.konfigurasiSoal && m.konfigurasiSoal.trim() !== '';
-            let tipeSoal = configMap[noSoal] || (hasConfig ? 'PG' : (noSoal > jumlahPG ? 'ESSAY' : 'PG'));
+            const origNo = getOriginalQuestionNumber(index);
+            let tipeSoal = configMap[origNo] || (hasConfig ? 'PG' : (origNo > jumlahPG ? 'ESSAY' : 'PG'));
 
             let soalObj = null;
             if (m.tipeTampilan === 'Soal Satuan' && window.daftarSoalSatuan) {
                 const origIdx = window.urutanSoalAcak ? window.urutanSoalAcak[index] : index;
                 soalObj = window.daftarSoalSatuan[origIdx];
                 if (soalObj) {
-                    if (configMap[noSoal]) {
-                        tipeSoal = configMap[noSoal];
+                    if (configMap[origNo]) {
+                        tipeSoal = configMap[origNo];
                     } else if (soalObj.tipe) {
                         tipeSoal = soalObj.tipe.toUpperCase();
                     }
@@ -11317,7 +12213,7 @@
                     filledOpsiBS.forEach((huruf, s) => {
                         const ans = userAnsStr[s] || '_';
                         const textOpsiBS = soalObj['opsi' + huruf];
-                        html += `<tr style="border-bottom:1px solid #e0e0e0; transition: background 0.3s;" onmouseover="this.style.background='#f9f9f9'" onmouseout="this.style.background='transparent'">
+                        html += `<tr style="border-bottom:1px solid #e0e0e0; transition: background 0.3s;">
                                     <td style="padding:15px 12px; font-size:16px; color:#333;">${textOpsiBS}</td>
                                     <td style="text-align:center; vertical-align:middle;">
                                         <input type="radio" name="bs_${noSoal}_${s}" value="B" ${ans === 'B' ? 'checked' : ''} style="width:22px; height:22px; accent-color:#48c774; cursor:pointer;" onclick="simpanJawabanBS(${index}, ${s}, 'B', ${numStatements})">
@@ -11330,7 +12226,7 @@
                 } else {
                     for (let s = 0; s < numStatements; s++) {
                         const ans = userAnsStr[s] || '_';
-                        html += `<tr style="border-bottom:1px solid #e0e0e0; transition: background 0.3s;" onmouseover="this.style.background='#f9f9f9'" onmouseout="this.style.background='transparent'">
+                        html += `<tr style="border-bottom:1px solid #e0e0e0; transition: background 0.3s;">
                                     <td style="padding:15px 12px; font-size:16px; color:#333;">Pernyataan ${s + 1}</td>
                                     <td style="text-align:center; vertical-align:middle;">
                                         <input type="radio" name="bs_${noSoal}_${s}" value="B" ${ans === 'B' ? 'checked' : ''} style="width:22px; height:22px; accent-color:#48c774; cursor:pointer;" onclick="simpanJawabanBS(${index}, ${s}, 'B', ${numStatements})">
@@ -12343,29 +13239,23 @@
         function submitCheatData(reason) {
             if (!currentUser) return;
 
-            let jawabanDetail = jawaban.map(j => j || null);
-
-            // Un-shuffle jawaban jika menggunakan mode Soal Satuan acak
-            if (window.activeMapel && window.activeMapel.tipeTampilan === 'Soal Satuan' && window.urutanSoalAcak) {
-                const originalOrderJawaban = [];
-                for (let i = 0; i < window.urutanSoalAcak.length; i++) {
-                    const originalIdx = window.urutanSoalAcak[i];
-                    originalOrderJawaban[originalIdx] = jawabanDetail[i] || null;
-                }
-                jawabanDetail = originalOrderJawaban;
-            }
+            const m = window.activeMapel;
+            const subPayload = buildJawabanSubmissionPayload(jawaban, m);
 
             const data = {
                 namaSiswa: currentUser,
-                jawabanDetail: jawabanDetail,
+                jawabanDetail: subPayload.jawabanDetail,
+                jawabanByNo: subPayload.jawabanByNo,
                 statusKecurangan: `Terdeteksi: ${reason}`,
-                mapelNama: window.activeMapel ? window.activeMapel.nama : null,
-                mapelKelas: window.activeMapel ? window.activeMapel.kelas : null,
-                sheetTujuan: window.activeMapel ? window.activeMapel.sheetTujuan : null,
-                kunciJawaban: window.activeMapel ? window.activeMapel.kunciJawaban : null,
-                jumlahPG: window.activeMapel ? window.activeMapel.jumlahPG : null,
-                jumlahEssay: window.activeMapel ? window.activeMapel.jumlahEssay : null,
-                tipePenilaian: window.activeMapel ? window.activeMapel.tipePenilaian : null,
+                mapelNama: m ? m.nama : null,
+                mapelKelas: m ? m.kelas : null,
+                sheetTujuan: m ? m.sheetTujuan : null,
+                tipeTampilan: m ? (m.tipeTampilan || 'PDF Embed') : 'PDF Embed',
+                kunciJawaban: subPayload.isSoalSatuan ? '' : (m ? m.kunciJawaban : null),
+                jumlahPG: m ? m.jumlahPG : null,
+                jumlahEssay: m ? m.jumlahEssay : null,
+                konfigurasiSoal: m ? m.konfigurasiSoal : null,
+                tipePenilaian: m ? m.tipePenilaian : null,
                 cameraTelemetry: (typeof getExamCameraTelemetrySummary === 'function') ? getExamCameraTelemetrySummary() : ''
             };
 
@@ -12579,10 +13469,15 @@
                             </select>
                         </td>
                         <td>
-                            <select class="admin-input" style="width: 80px;" onchange="updateMapelLocalData(${m.id}, 'acakSoal', this.value)">
-                                <option value="Tidak" ${(m.acakSoal === 'Tidak') ? 'selected' : ''}>Tidak</option>
-                                <option value="Ya" ${(!m.acakSoal || m.acakSoal === 'Ya') ? 'selected' : ''}>Ya</option>
-                            </select>
+                            ${(() => {
+                                const isSoalSatuanRow = m.tipeTampilan === 'Soal Satuan';
+                                if (!isSoalSatuanRow) m.acakSoal = 'Tidak';
+                                const acakVal = isSoalSatuanRow ? (m.acakSoal === 'Tidak' ? 'Tidak' : 'Ya') : 'Tidak';
+                                return `<select class="admin-input" style="width: 80px;" ${!isSoalSatuanRow ? 'disabled title="Acak Soal hanya aktif untuk mode Soal Satuan"' : 'title="Acak urutan soal untuk siswa"'} onchange="updateMapelLocalData(${m.id}, 'acakSoal', this.value)">
+                                    <option value="Tidak" ${acakVal === 'Tidak' ? 'selected' : ''}>Tidak</option>
+                                    <option value="Ya" ${acakVal === 'Ya' ? 'selected' : ''}>Ya</option>
+                                </select>`;
+                            })()}
                         </td>
                         <td>
                             <select class="admin-input" style="width: 80px;" title="Tampilkan Nilai ke Siswa" onchange="updateMapelLocalData(${m.id}, 'tampilkanNilai', this.value)">
@@ -12644,7 +13539,7 @@
                 kelas: m.kelas,
                 menu: m.menu,
                 kalkulator: m.kalkulator || 'Tidak',
-                acakSoal: m.acakSoal || 'Ya',
+                acakSoal: m.tipeTampilan === 'Soal Satuan' ? ((m.acakSoal === 'Tidak') ? 'Tidak' : 'Ya') : 'Tidak',
                 tampilkanNilai: m.tampilkanNilai || 'Ya',
                 kunciSelesai: m.kunciSelesai !== undefined ? Math.min(30, Math.max(0, parseInt(m.kunciSelesai, 10) || 0)) : 0,
                 modeKamera: m.modeKamera || 'Nonaktif'
@@ -12956,12 +13851,23 @@
             const tipe = document.getElementById('addMapelTipeTampilan').value;
             const pdf = document.getElementById('addMapelPDFContainer');
             const kunci = document.getElementById('addMapelKunciContainer');
+            const acakEl = document.getElementById('addMapelAcakSoal');
             if (tipe === 'Soal Satuan') {
                 pdf.style.display = 'none';
                 kunci.style.display = 'none';
+                if (acakEl) {
+                    acakEl.disabled = false;
+                    acakEl.value = 'Ya';
+                    acakEl.title = 'Acak urutan soal untuk mode Soal Satuan';
+                }
             } else {
                 pdf.style.display = 'block';
                 kunci.style.display = 'block';
+                if (acakEl) {
+                    acakEl.value = 'Tidak';
+                    acakEl.disabled = true;
+                    acakEl.title = 'Acak Soal hanya aktif untuk mode Soal Satuan (tidak berlaku untuk PDF Embed)';
+                }
             }
         }
         function toggleBobotInput() {
@@ -13018,7 +13924,9 @@
                 bobotEssay: tipePenilaian === 'Gabungan' ? bobotEssay : 0,
                 kalkulator: kalkulator,
                 tipeTampilan: document.getElementById('addMapelTipeTampilan').value,
-                acakSoal: document.getElementById('addMapelAcakSoal') ? document.getElementById('addMapelAcakSoal').value : 'Ya',
+                acakSoal: document.getElementById('addMapelTipeTampilan').value === 'Soal Satuan'
+                    ? (document.getElementById('addMapelAcakSoal') ? document.getElementById('addMapelAcakSoal').value : 'Ya')
+                    : 'Tidak',
                 tampilkanNilai: document.getElementById('addMapelTampilkanNilai') ? document.getElementById('addMapelTampilkanNilai').value : 'Ya',
                 kunciSelesai: document.getElementById('addMapelKunciSelesai') ? Math.min(30, Math.max(0, parseInt(document.getElementById('addMapelKunciSelesai').value, 10) || 0)) : 0,
                 modeKamera: document.getElementById('addMapelModeKamera') ? document.getElementById('addMapelModeKamera').value : 'Nonaktif'
@@ -17361,26 +18269,18 @@
             }
 
             const m = window.activeMapel;
-            let jawabanDetail = jawaban.map(j => j || null);
-
-            // Un-shuffle jawaban jika menggunakan mode Soal Satuan acak
-            if (m && m.tipeTampilan === 'Soal Satuan' && Array.isArray(window.urutanSoalAcak)) {
-                const originalOrderJawaban = [];
-                for (let i = 0; i < window.urutanSoalAcak.length; i++) {
-                    const originalIdx = window.urutanSoalAcak[i];
-                    originalOrderJawaban[originalIdx] = jawabanDetail[i] || null;
-                }
-                jawabanDetail = originalOrderJawaban;
-            }
+            const subPayload = buildJawabanSubmissionPayload(jawaban, m);
 
             const data = {
                 namaSiswa: currentUser,
-                jawabanDetail: jawabanDetail,
+                jawabanDetail: subPayload.jawabanDetail,
+                jawabanByNo: subPayload.jawabanByNo,
                 statusKecurangan: 'Normal',
                 mapelNama: m ? m.nama : null,
                 mapelKelas: m ? m.kelas : null,
                 sheetTujuan: m ? m.sheetTujuan : null,
-                kunciJawaban: m ? m.kunciJawaban : null,
+                tipeTampilan: m ? (m.tipeTampilan || 'PDF Embed') : 'PDF Embed',
+                kunciJawaban: subPayload.isSoalSatuan ? '' : (m ? m.kunciJawaban : null),
                 jumlahPG: m ? m.jumlahPG : null,
                 jumlahEssay: m ? m.jumlahEssay : null,
                 konfigurasiSoal: m ? m.konfigurasiSoal : null,
@@ -18387,14 +19287,16 @@
                                     const petunjukJmlSoal = document.getElementById('petunjukJmlSoal');
                                     if (petunjukJmlSoal) petunjukJmlSoal.textContent = jmlText;
 
-                                    let formatText = '<i class="fas fa-marker"></i> Format soal: ';
+                                    let formatDesc = '';
                                     if (essay > 0) {
-                                        formatText += 'Pilihan Ganda (Poin Keseluruhan 100%) & Essay (Dinilai Manual)';
+                                        formatDesc = 'Pilihan Ganda (Poin Keseluruhan 100%) & Essay (Dinilai Manual)';
                                     } else {
-                                        formatText += 'Pilihan Ganda (Poin Keseluruhan 100%)';
+                                        formatDesc = 'Pilihan Ganda (Poin Keseluruhan 100%)';
                                     }
                                     const petunjukFormatSoal = document.getElementById('petunjukFormatSoal');
-                                    if (petunjukFormatSoal) petunjukFormatSoal.innerHTML = formatText;
+                                    if (petunjukFormatSoal) {
+                                        petunjukFormatSoal.innerHTML = `<div class="petunjuk-icon-wrap"><i class="fas fa-marker"></i></div><div class="petunjuk-item-text"><strong>Format Soal</strong><span>${formatDesc}</span></div>`;
+                                    }
 
                                     // Set timer default (nanti bisa di-override oleh loadStateLocally di mulaiKerjakan)
                                     waktuTersisa = waktu * 60;
