@@ -1478,7 +1478,7 @@
             border: 1px solid var(--border-color) !important;
         }
 
-        html[data-theme="dark"] .pdf-section > p {
+        html[data-theme="dark"] .pdf-section>p {
             color: var(--text-secondary) !important;
         }
 
@@ -1488,7 +1488,7 @@
             border-color: var(--border-color) !important;
         }
 
-        html[data-theme="dark"] #soalSatuanSection > div:first-child {
+        html[data-theme="dark"] #soalSatuanSection>div:first-child {
             color: #93c5fd !important;
             border-bottom-color: var(--border-color) !important;
         }
@@ -5623,7 +5623,8 @@
                 cameraGlobalMode: 'PerMapel',
                 cameraAwayGraceSec: '5',
                 cameraSampleMs: '1200',
-                studentPortalScoreAccess: 'Tidak'
+                studentPortalScoreAccess: 'Tidak',
+                studentPortalScoreFilterMode: 'semua'
             }, window.appSettings || {}, settings);
             if (!window.appSettings.tampilkanNilai) window.appSettings.tampilkanNilai = 'Ya';
             if (!['max2', 'fixed2'].includes(window.appSettings.scoreDecimalMode)) {
@@ -5632,6 +5633,9 @@
             if (!window.appSettings.autoRegradeOnSave) window.appSettings.autoRegradeOnSave = 'Ya';
             if (!window.appSettings.cameraTrackerEnabled) window.appSettings.cameraTrackerEnabled = 'Ya';
             if (!window.appSettings.studentPortalScoreAccess) window.appSettings.studentPortalScoreAccess = 'Tidak';
+            if (!['semua', 'hanya_ya'].includes(window.appSettings.studentPortalScoreFilterMode)) {
+                window.appSettings.studentPortalScoreFilterMode = 'semua';
+            }
             if (!['PerMapel', 'Opsional', 'Wajib'].includes(window.appSettings.cameraGlobalMode)) {
                 window.appSettings.cameraGlobalMode = 'PerMapel';
             }
@@ -5663,7 +5667,8 @@
                 ['settingCameraTrackerEnabled', window.appSettings.cameraTrackerEnabled],
                 ['settingCameraAwayGraceSec', window.appSettings.cameraAwayGraceSec],
                 ['settingCameraSampleMs', window.appSettings.cameraSampleMs],
-                ['settingStudentPortalScoreAccess', window.appSettings.studentPortalScoreAccess]
+                ['settingStudentPortalScoreAccess', window.appSettings.studentPortalScoreAccess],
+                ['settingStudentPortalScoreFilterMode', window.appSettings.studentPortalScoreFilterMode]
             ];
             fieldMap.forEach(([id, val]) => {
                 const el = document.getElementById(id);
@@ -8420,11 +8425,14 @@
                                     Nilai (2 Angka di Belakang Koma)</label>
                                 <select id="settingScoreDecimalMode"
                                     style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;">
-                                    <option value="max2">Maksimal 2 Angka di Belakang Koma (contoh: 80, 51.8, 52.26)</option>
-                                    <option value="fixed2">Selalu 2 Angka di Belakang Koma (contoh: 80.00, 51.80, 52.26)</option>
+                                    <option value="max2">Maksimal 2 Angka di Belakang Koma (contoh: 80, 51.8, 52.26)
+                                    </option>
+                                    <option value="fixed2">Selalu 2 Angka di Belakang Koma (contoh: 80.00, 51.80, 52.26)
+                                    </option>
                                 </select>
                                 <small style="display: block; margin-top: 4px; color: #666;">
-                                    Berlaku di Analisis Butir Soal, Rekap Nilai, Penilaian Essay, Hasil Ujian, Portal Cek Nilai Siswa, dan Ekspor CSV.
+                                    Berlaku di Analisis Butir Soal, Rekap Nilai, Penilaian Essay, Hasil Ujian, Portal
+                                    Cek Nilai Siswa, dan Ekspor CSV.
                                 </small>
                             </div>
 
@@ -8579,6 +8587,19 @@
                                         <option value="Tidak">Tidak (Disembunyikan)</option>
                                         <option value="Ya">Ya (Izinkan Cek Nilai di Portal)</option>
                                     </select>
+                                </div>
+                                <div class="input-group">
+                                    <label style="font-weight: bold; margin-bottom: 5px; display: block;">Cakupan Mapel
+                                        di Tab Periksa Nilai</label>
+                                    <select id="settingStudentPortalScoreFilterMode"
+                                        style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                                        <option value="semua">Semua Mapel Siswa (Termasuk yang Disembunyikan Usai Submit)</option>
+                                        <option value="hanya_ya">Hanya Mapel dengan Tampilkan Nilai = Ya</option>
+                                    </select>
+                                    <small style="display: block; margin-top: 4px; color: #666;">
+                                        Pilih "Semua Mapel Siswa" agar mapel yang diset Tampilkan Nilai = Tidak saat ujian
+                                        tetap bisa dicek siswa ketika Portal Cek Nilai dibuka.
+                                    </small>
                                 </div>
                             </div>
 
@@ -13670,14 +13691,14 @@
                         </td>
                         <td>
                             ${(() => {
-                                const isSoalSatuanRow = m.tipeTampilan === 'Soal Satuan';
-                                if (!isSoalSatuanRow) m.acakSoal = 'Tidak';
-                                const acakVal = isSoalSatuanRow ? (m.acakSoal === 'Tidak' ? 'Tidak' : 'Ya') : 'Tidak';
-                                return `<select class="admin-input" style="width: 80px;" ${!isSoalSatuanRow ? 'disabled title="Acak Soal hanya aktif untuk mode Soal Satuan"' : 'title="Acak urutan soal untuk siswa"'} onchange="updateMapelLocalData(${m.id}, 'acakSoal', this.value)">
+                            const isSoalSatuanRow = m.tipeTampilan === 'Soal Satuan';
+                            if (!isSoalSatuanRow) m.acakSoal = 'Tidak';
+                            const acakVal = isSoalSatuanRow ? (m.acakSoal === 'Tidak' ? 'Tidak' : 'Ya') : 'Tidak';
+                            return `<select class="admin-input" style="width: 80px;" ${!isSoalSatuanRow ? 'disabled title="Acak Soal hanya aktif untuk mode Soal Satuan"' : 'title="Acak urutan soal untuk siswa"'} onchange="updateMapelLocalData(${m.id}, 'acakSoal', this.value)">
                                     <option value="Tidak" ${acakVal === 'Tidak' ? 'selected' : ''}>Tidak</option>
                                     <option value="Ya" ${acakVal === 'Ya' ? 'selected' : ''}>Ya</option>
                                 </select>`;
-                            })()}
+                        })()}
                         </td>
                         <td>
                             <select class="admin-input" style="width: 80px;" title="Tampilkan Nilai ke Siswa" onchange="updateMapelLocalData(${m.id}, 'tampilkanNilai', this.value)">
@@ -18844,7 +18865,8 @@
                 cameraTrackerEnabled: document.getElementById('settingCameraTrackerEnabled') ? document.getElementById('settingCameraTrackerEnabled').value : 'Ya',
                 cameraAwayGraceSec: String(Math.min(15, Math.max(2, parseInt(document.getElementById('settingCameraAwayGraceSec') ? document.getElementById('settingCameraAwayGraceSec').value : '5', 10) || 5))),
                 cameraSampleMs: document.getElementById('settingCameraSampleMs') ? document.getElementById('settingCameraSampleMs').value : '1200',
-                studentPortalScoreAccess: document.getElementById('settingStudentPortalScoreAccess') ? document.getElementById('settingStudentPortalScoreAccess').value : ((window.appSettings && window.appSettings.studentPortalScoreAccess) || 'Tidak')
+                studentPortalScoreAccess: document.getElementById('settingStudentPortalScoreAccess') ? document.getElementById('settingStudentPortalScoreAccess').value : ((window.appSettings && window.appSettings.studentPortalScoreAccess) || 'Tidak'),
+                studentPortalScoreFilterMode: document.getElementById('settingStudentPortalScoreFilterMode') ? document.getElementById('settingStudentPortalScoreFilterMode').value : ((window.appSettings && window.appSettings.studentPortalScoreFilterMode) || 'semua')
             }, cheatSettings);
 
             google.script.run
