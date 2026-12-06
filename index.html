@@ -4942,8 +4942,144 @@
                 padding: 4px 7px;
             }
         }
+
+        /* Scan QR Login Button & Modal */
+        .qr-login-btn {
+            width: 100%;
+            padding: 13px 16px;
+            margin-top: 10px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .qr-login-btn:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        html:not([data-theme="dark"]) #loginCard .qr-login-btn {
+            background: #f1f5f9 !important;
+            color: #1e3c72 !important;
+            border: 1.5px solid #cbd5e1 !important;
+        }
+
+        html:not([data-theme="dark"]) #loginCard .qr-login-btn:hover {
+            background: #e2e8f0 !important;
+            border-color: #94a3b8 !important;
+        }
+
+        html[data-theme="dark"] #loginCard .qr-login-btn {
+            background: rgba(30, 41, 59, 0.9) !important;
+            color: #e2e8f0 !important;
+            border: 1.5px solid #475569 !important;
+        }
+
+        html[data-theme="dark"] #loginCard .qr-login-btn:hover {
+            background: rgba(51, 65, 85, 0.95) !important;
+            border-color: #6366f1 !important;
+        }
+
+        .qr-scanner-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            max-height: 300px;
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #334155;
+            margin: 12px 0;
+        }
+
+        .qr-scanner-stage video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .qr-scanner-reticle {
+            position: absolute;
+            width: 62%;
+            max-width: 210px;
+            aspect-ratio: 1 / 1;
+            border: 2px solid rgba(56, 189, 248, 0.9);
+            border-radius: 14px;
+            box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.42);
+            pointer-events: none;
+        }
+
+        .qr-scanner-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #cbd5e1;
+            font-size: 13px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .qr-login-status {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+
+        .qr-login-status.is-error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+
+        .qr-login-status.is-success {
+            background: #f0fdf4;
+            color: #15803d;
+            border-color: #86efac;
+        }
+
+        html[data-theme="dark"] .qr-login-status {
+            background: var(--bg-surface-2) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        html[data-theme="dark"] .qr-login-status.is-error {
+            background: rgba(239, 68, 68, 0.18) !important;
+            color: #fca5a5 !important;
+            border-color: rgba(239, 68, 68, 0.4) !important;
+        }
+
+        html[data-theme="dark"] .qr-login-status.is-success {
+            background: rgba(16, 185, 129, 0.18) !important;
+            color: #6ee7b7 !important;
+            border-color: rgba(16, 185, 129, 0.4) !important;
+        }
     </style>
     <script async src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
     <style>
         @media screen {
             #printContainer {
@@ -5025,9 +5161,10 @@
             }
 
             .kartu-qr {
-                width: 50px;
-                height: 50px;
-                margin-left: 10px;
+                width: 68px;
+                height: 68px;
+                margin-left: 8px;
+                flex-shrink: 0;
             }
 
             .kartu-body {
@@ -5262,6 +5399,9 @@
                     </div>
                     <button type="button" class="login-btn" id="loginBtn" onclick="handleLogin()">
                         <i class="fas fa-sign-in-alt" style="margin-right: 10px;"></i>Masuk
+                    </button>
+                    <button type="button" class="qr-login-btn" id="btnOpenQrLogin" onclick="openQrLoginModal()">
+                        <i class="fas fa-qrcode"></i> Scan Kartu QR untuk Masuk
                     </button>
                 </div>
 
@@ -5779,9 +5919,22 @@
             const pwInput = document.getElementById('password');
             const username = usernameEl ? usernameEl.value.trim() : '';
             const password = pwInput ? pwInput.value.trim() : '';
-            const loginBtn = document.getElementById('loginBtn');
 
             if (!username || !password) {
+                showNotification('Harap isi username dan password!', true);
+                return;
+            }
+
+            performLoginAttempt(username, password);
+        }
+
+        function performLoginAttempt(username, password) {
+            const pwInput = document.getElementById('password');
+            const loginBtn = document.getElementById('loginBtn');
+            const cleanUser = (username || '').toString().trim();
+            const cleanPass = (password || '').toString().trim();
+
+            if (!cleanUser || !cleanPass) {
                 showNotification('Harap isi username dan password!', true);
                 return;
             }
@@ -5817,7 +5970,7 @@
                     loginBtn.disabled = false;
 
                     if (result && result.success) {
-                        currentUser = username;
+                        currentUser = cleanUser;
                         const pw = document.getElementById('password');
                         if (pw) { pw.value = ''; pw.type = 'text'; }
 
@@ -5851,8 +6004,8 @@
 
                             const namaSiswaSpan = document.getElementById('namaSiswaSpan');
                             const portalNamaSiswa = document.getElementById('portalNamaSiswa');
-                            if (namaSiswaSpan) namaSiswaSpan.textContent = username;
-                            if (portalNamaSiswa) portalNamaSiswa.textContent = username;
+                            if (namaSiswaSpan) namaSiswaSpan.textContent = cleanUser;
+                            if (portalNamaSiswa) portalNamaSiswa.textContent = cleanUser;
 
                             window.availableMapels = result.mapels;
                             const mapelSelect = document.getElementById('mapelSelect');
@@ -5898,7 +6051,7 @@
                     showNotification('Gagal terhubung ke server!', true);
                     console.error('Login error:', error);
                 })
-                .validateLogin(username, password);
+                .validateLogin(cleanUser, cleanPass);
         }
 
         function setKelasLoadErrorState(labelText) {
@@ -16148,7 +16301,7 @@
                                 new QRious({
                                     element: canvas,
                                     value: qrValue,
-                                    size: 150,
+                                    size: 200,
                                     level: 'M'
                                 });
                             }
@@ -16283,7 +16436,7 @@
                                 new QRious({
                                     element: canvas,
                                     value: qrValue,
-                                    size: 150,
+                                    size: 200,
                                     level: 'M'
                                 });
                             }
@@ -19183,9 +19336,61 @@
         </div>
     </div>
 
-    <!-- Logika QR Code Kartu Peserta -->
+    <!-- Modal Scan Kartu QR Login -->
+    <div id="modalQrLogin" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72); z-index: 99999; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+        <div
+            style="background: white; padding: 24px; border-radius: 16px; width: 95%; max-width: 440px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;">
+                <h3 style="margin: 0; color: #1e3c72; font-size: 18px; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-qrcode"></i> Scan Kartu Login (QR Code)
+                </h3>
+                <button type="button" onclick="closeQrLoginModal()"
+                    style="background: transparent; border: none; font-size: 18px; color: #64748b; cursor: pointer; padding: 4px 8px;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div id="qrLoginStatus" class="qr-login-status">
+                <i class="fas fa-spinner fa-spin"></i> Menyiapkan kamera pemindai QR...
+            </div>
+
+            <div class="qr-scanner-stage">
+                <video id="qrLoginVideo" autoplay muted playsinline style="display: none;"></video>
+                <div class="qr-scanner-reticle" id="qrLoginReticle" style="display: none;"></div>
+                <div id="qrLoginPlaceholder" class="qr-scanner-placeholder">
+                    <i class="fas fa-camera" style="font-size: 32px; color: #64748b;"></i>
+                    <span>Kamera belum aktif. Izinkan akses kamera atau pilih foto kartu QR di bawah.</span>
+                </div>
+            </div>
+            <canvas id="qrLoginCanvas" style="display: none;"></canvas>
+            <input type="file" id="qrLoginFileInput" accept="image/*" style="display: none;"
+                onchange="handleQrFileUpload(event)">
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+                <button type="button" id="btnSwitchQrCamera" onclick="switchQrLoginCamera()"
+                    style="flex: 1 1 140px; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                    <i class="fas fa-sync-alt"></i> Ganti Kamera
+                </button>
+                <button type="button" id="btnUploadQrImage"
+                    onclick="document.getElementById('qrLoginFileInput').click()"
+                    style="flex: 1 1 160px; padding: 10px 12px; border-radius: 8px; border: none; background: #2563eb; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                    <i class="fas fa-image"></i> Pilih Foto Kartu QR
+                </button>
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+                <button type="button" onclick="closeQrLoginModal()"
+                    style="padding: 9px 18px; border-radius: 8px; border: none; background: #e0e0e0; color: #333; font-size: 13px; font-weight: 600; cursor: pointer;">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logika QR Code Kartu Peserta & Scanner Login -->
     <script>
-        // ==================== PAYLOAD ENCODER ====================
+        // ==================== PAYLOAD ENCODER & DECODER ====================
         function generateQRPayload(role, username, password, kelas) {
             try {
                 const payload = {
@@ -19202,6 +19407,343 @@
                 console.error('Error generating QR payload:', e);
                 return username || '';
             }
+        }
+
+        function parseCbtQrPayload(rawText) {
+            const text = (rawText || '').toString().trim();
+            if (!text) return null;
+
+            let jsonObj = null;
+            try {
+                if (text.indexOf('CBTAUTH:v1:') === 0) {
+                    const b64 = text.slice('CBTAUTH:v1:'.length).trim();
+                    const jsonStr = decodeURIComponent(escape(atob(b64)));
+                    jsonObj = JSON.parse(jsonStr);
+                } else if (text.charAt(0) === '{') {
+                    jsonObj = JSON.parse(text);
+                }
+            } catch (e) {
+                return null;
+            }
+
+            if (!jsonObj || typeof jsonObj !== 'object') return null;
+            if (jsonObj.app !== 'CBTSMART') return null;
+
+            const u = (jsonObj.u || '').toString().trim();
+            const p = (jsonObj.p || '').toString().trim();
+            const r = (jsonObj.r || 'siswa').toString().trim().toLowerCase();
+            const k = (jsonObj.k || '').toString().trim();
+            if (!u || !p) return null;
+
+            return { app: 'CBTSMART', r, u, p, k };
+        }
+        window.parseCbtQrPayload = parseCbtQrPayload;
+
+        // ==================== SCANNER QR LOGIN ====================
+        const qrScannerState = {
+            stream: null,
+            active: false,
+            rafId: null,
+            lastScanAt: 0,
+            facingMode: 'environment',
+            barcodeDetector: null,
+            lastInvalidToastAt: 0
+        };
+
+        function setQrLoginStatus(msgHtml, type) {
+            const el = document.getElementById('qrLoginStatus');
+            if (!el) return;
+            el.className = 'qr-login-status' + (type ? ' ' + type : '');
+            el.innerHTML = msgHtml;
+        }
+
+        function stopQrScannerStream() {
+            qrScannerState.active = false;
+            if (qrScannerState.rafId) {
+                cancelAnimationFrame(qrScannerState.rafId);
+                qrScannerState.rafId = null;
+            }
+            if (qrScannerState.stream) {
+                try {
+                    qrScannerState.stream.getTracks().forEach(t => {
+                        try { t.stop(); } catch (e) { }
+                    });
+                } catch (e) { }
+                qrScannerState.stream = null;
+            }
+            const videoEl = document.getElementById('qrLoginVideo');
+            const reticleEl = document.getElementById('qrLoginReticle');
+            const placeholderEl = document.getElementById('qrLoginPlaceholder');
+            if (videoEl) {
+                videoEl.srcObject = null;
+                videoEl.style.display = 'none';
+            }
+            if (reticleEl) reticleEl.style.display = 'none';
+            if (placeholderEl) placeholderEl.style.display = 'flex';
+        }
+
+        function ensureJsQrLoaded() {
+            if (typeof window.jsQR === 'function') return Promise.resolve(true);
+            return new Promise((resolve) => {
+                const existing = document.querySelector('script[src*="jsqr"]');
+                if (existing) {
+                    let waited = 0;
+                    const iv = setInterval(() => {
+                        waited += 80;
+                        if (typeof window.jsQR === 'function') {
+                            clearInterval(iv);
+                            resolve(true);
+                        } else if (waited >= 4000) {
+                            clearInterval(iv);
+                            resolve(false);
+                        }
+                    }, 80);
+                    return;
+                }
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
+                s.async = true;
+                s.onload = () => resolve(typeof window.jsQR === 'function');
+                s.onerror = () => resolve(false);
+                document.head.appendChild(s);
+            });
+        }
+
+        function decodeQrFromCanvas(canvas, ctx) {
+            if (typeof window.jsQR === 'function') {
+                try {
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const code = window.jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'attemptBoth' });
+                    if (code && code.data) return code.data;
+                } catch (e) { }
+            }
+            return '';
+        }
+
+        async function decodeQrFromCanvasAsync(canvas, ctx) {
+            const syncHit = decodeQrFromCanvas(canvas, ctx);
+            if (syncHit) return syncHit;
+
+            if (typeof window.BarcodeDetector === 'function') {
+                try {
+                    if (!qrScannerState.barcodeDetector) {
+                        qrScannerState.barcodeDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
+                    }
+                    const barcodes = await qrScannerState.barcodeDetector.detect(canvas);
+                    if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+                        return barcodes[0].rawValue;
+                    }
+                } catch (e) { }
+            }
+            return '';
+        }
+
+        function handleDecodedQrLogin(rawText) {
+            const parsed = parseCbtQrPayload(rawText);
+            if (!parsed) {
+                const now = Date.now();
+                if (now - qrScannerState.lastInvalidToastAt > 2500) {
+                    qrScannerState.lastInvalidToastAt = now;
+                    setQrLoginStatus('<i class="fas fa-exclamation-triangle"></i> QR terdeteksi, tetapi bukan Kartu Login CBT Smart yang valid.', 'is-error');
+                }
+                return false;
+            }
+
+            setQrLoginStatus('<i class="fas fa-check-circle"></i> Kartu valid untuk <strong>' + parsed.u.replace(/</g, '&lt;') + '</strong>. Sedang masuk...', 'is-success');
+            closeQrLoginModal();
+
+            // Sinkronkan tab & field visual bila opsi tersedia
+            try {
+                if (parsed.r === 'admin') {
+                    if (typeof showAdminLogin === 'function') showAdminLogin();
+                } else if (parsed.r === 'guru') {
+                    if (typeof showGuruLogin === 'function') showGuruLogin();
+                } else {
+                    if (typeof showSiswaLogin === 'function') showSiswaLogin();
+                    const kelasSel = document.getElementById('kelas');
+                    if (kelasSel && parsed.k) {
+                        const matchOpt = Array.from(kelasSel.options).find(o => o.value.trim().toLowerCase() === parsed.k.toLowerCase());
+                        if (matchOpt) {
+                            kelasSel.value = matchOpt.value;
+                            if (typeof filterNamaLengkap === 'function') filterNamaLengkap();
+                        }
+                    }
+                }
+                const userEl = document.getElementById('username');
+                if (userEl) {
+                    if (userEl.tagName === 'SELECT') {
+                        const matchUser = Array.from(userEl.options).find(o => o.value.trim().toLowerCase() === parsed.u.toLowerCase());
+                        if (matchUser) userEl.value = matchUser.value;
+                    } else {
+                        userEl.value = parsed.u;
+                    }
+                }
+            } catch (e) { }
+
+            if (typeof performLoginAttempt === 'function') {
+                performLoginAttempt(parsed.u, parsed.p);
+            }
+            return true;
+        }
+
+        function runQrScanLoop(ts) {
+            if (!qrScannerState.active) return;
+            const videoEl = document.getElementById('qrLoginVideo');
+            const canvasEl = document.getElementById('qrLoginCanvas');
+
+            if (videoEl && canvasEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0 && (ts - qrScannerState.lastScanAt >= 180)) {
+                qrScannerState.lastScanAt = ts;
+                const targetW = Math.min(640, videoEl.videoWidth);
+                const targetH = Math.round(targetW * (videoEl.videoHeight / videoEl.videoWidth));
+                if (canvasEl.width !== targetW || canvasEl.height !== targetH) {
+                    canvasEl.width = targetW;
+                    canvasEl.height = targetH;
+                }
+                const ctx = canvasEl.getContext('2d', { willReadFrequently: true });
+                if (ctx) {
+                    ctx.drawImage(videoEl, 0, 0, targetW, targetH);
+                    const raw = decodeQrFromCanvas(canvasEl, ctx);
+                    if (raw && handleDecodedQrLogin(raw)) {
+                        return;
+                    }
+                }
+            }
+
+            if (qrScannerState.active) {
+                qrScannerState.rafId = requestAnimationFrame(runQrScanLoop);
+            }
+        }
+
+        async function startQrScannerCamera() {
+            stopQrScannerStream();
+            setQrLoginStatus('<i class="fas fa-spinner fa-spin"></i> Menghubungkan kamera untuk memindai QR...', '');
+
+            await ensureJsQrLoaded();
+
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+                setQrLoginStatus('<i class="fas fa-exclamation-circle"></i> Browser tidak mendukung akses kamera langsung. Gunakan tombol <strong>Pilih Foto Kartu QR</strong> di bawah.', 'is-error');
+                return;
+            }
+
+            try {
+                let stream = null;
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: { ideal: qrScannerState.facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+                        audio: false
+                    });
+                } catch (errFirst) {
+                    stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                }
+
+                const modalEl = document.getElementById('modalQrLogin');
+                if (!modalEl || modalEl.style.display === 'none') {
+                    stream.getTracks().forEach(t => t.stop());
+                    return;
+                }
+
+                qrScannerState.stream = stream;
+                qrScannerState.active = true;
+
+                const videoEl = document.getElementById('qrLoginVideo');
+                const reticleEl = document.getElementById('qrLoginReticle');
+                const placeholderEl = document.getElementById('qrLoginPlaceholder');
+                if (videoEl) {
+                    videoEl.srcObject = stream;
+                    videoEl.style.display = 'block';
+                    await videoEl.play().catch(() => { });
+                }
+                if (reticleEl) reticleEl.style.display = 'block';
+                if (placeholderEl) placeholderEl.style.display = 'none';
+
+                setQrLoginStatus('<i class="fas fa-qrcode"></i> Arahkan QR Code pada Kartu Login ke dalam kotak biru.', '');
+                qrScannerState.rafId = requestAnimationFrame(runQrScanLoop);
+            } catch (err) {
+                const name = (err && err.name) ? err.name : '';
+                let msg = 'Kamera tidak dapat diakses. Anda tetap bisa login menggunakan tombol <strong>Pilih Foto Kartu QR</strong> di bawah.';
+                if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+                    const isGasSandbox = /script\.googleusercontent\.com$/i.test(window.location.hostname || '');
+                    msg = isGasSandbox
+                        ? 'Domain sandbox Google Apps Script memblokir kamera iframe. Buka lewat link hosting HTTPS langsung (GitHub Pages) atau gunakan tombol <strong>Pilih Foto Kartu QR</strong>.'
+                        : 'Izin kamera ditolak/diblokir browser. Izinkan kamera atau gunakan tombol <strong>Pilih Foto Kartu QR</strong>.';
+                } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+                    msg = 'Kamera tidak ditemukan pada perangkat ini. Gunakan tombol <strong>Pilih Foto Kartu QR</strong> untuk login dari gambar.';
+                }
+                setQrLoginStatus('<i class="fas fa-exclamation-triangle"></i> ' + msg, 'is-error');
+            }
+        }
+
+        function openQrLoginModal() {
+            const modalEl = document.getElementById('modalQrLogin');
+            if (!modalEl) return;
+            const fileInput = document.getElementById('qrLoginFileInput');
+            if (fileInput) fileInput.value = '';
+            modalEl.style.display = 'flex';
+            startQrScannerCamera();
+        }
+
+        function closeQrLoginModal() {
+            stopQrScannerStream();
+            const modalEl = document.getElementById('modalQrLogin');
+            if (modalEl) modalEl.style.display = 'none';
+        }
+
+        function switchQrLoginCamera() {
+            qrScannerState.facingMode = (qrScannerState.facingMode === 'environment') ? 'user' : 'environment';
+            startQrScannerCamera();
+        }
+
+        async function handleQrFileUpload(event) {
+            const input = event && event.target;
+            const file = input && input.files && input.files[0];
+            if (!file) return;
+
+            setQrLoginStatus('<i class="fas fa-spinner fa-spin"></i> Membaca QR Code dari gambar kartu...', '');
+            await ensureJsQrLoaded();
+
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const img = new Image();
+                img.onload = async function () {
+                    const canvas = document.getElementById('qrLoginCanvas') || document.createElement('canvas');
+                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                    if (!ctx) {
+                        setQrLoginStatus('<i class="fas fa-times-circle"></i> Gagal memproses gambar di browser.', 'is-error');
+                        return;
+                    }
+
+                    // Coba beberapa skala agar gambar resolusi besar maupun kecil mudah terbaca
+                    const maxDim = Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height) || 1;
+                    const scales = maxDim > 1400 ? [1200 / maxDim, 800 / maxDim, 1] : [1, Math.min(2, 900 / maxDim)];
+                    let foundText = '';
+
+                    for (const sc of scales) {
+                        const w = Math.max(100, Math.round((img.naturalWidth || img.width) * sc));
+                        const h = Math.max(100, Math.round((img.naturalHeight || img.height) * sc));
+                        canvas.width = w;
+                        canvas.height = h;
+                        ctx.clearRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        foundText = await decodeQrFromCanvasAsync(canvas, ctx);
+                        if (foundText) break;
+                    }
+
+                    if (input) input.value = '';
+                    if (!foundText) {
+                        setQrLoginStatus('<i class="fas fa-times-circle"></i> QR Code tidak terbaca di gambar ini. Pastikan foto jelas, terang, dan tidak terpotong.', 'is-error');
+                        return;
+                    }
+                    if (!handleDecodedQrLogin(foundText)) {
+                        setQrLoginStatus('<i class="fas fa-exclamation-triangle"></i> QR Code terbaca, tetapi bukan Kartu Login CBT Smart yang valid.', 'is-error');
+                    }
+                };
+                img.onerror = function () {
+                    if (input) input.value = '';
+                    setQrLoginStatus('<i class="fas fa-times-circle"></i> File gambar tidak dapat dibuka.', 'is-error');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
         }
     </script>
 
