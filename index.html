@@ -5438,10 +5438,40 @@
             return { mode, loop, rate, pitch, volume, phrases, phrasesText: phrases.join('\n') };
         }
 
+        function roundScore2(val) {
+            if (val === null || val === undefined || val === '') return val;
+            if (typeof val === 'string') {
+                const t = val.trim();
+                if (!/^-?\d+(\.\d+)?$/.test(t)) return val;
+                val = Number(t);
+            }
+            if (typeof val !== 'number' || !isFinite(val)) return val;
+            const shifted = Number(val.toFixed(8));
+            return Math.round((shifted + (shifted >= 0 ? 1e-12 : -1e-12)) * 100) / 100;
+        }
+        window.roundScore2 = roundScore2;
+
+        function formatScoreValue(val, forceMode) {
+            if (val === null || val === undefined || val === '') return '';
+            let numVal = val;
+            if (typeof val === 'string') {
+                const t = val.trim();
+                if (!/^-?\d+(\.\d+)?$/.test(t)) return val;
+                numVal = Number(t);
+            }
+            if (typeof numVal !== 'number' || !isFinite(numVal)) return val;
+            const rounded = roundScore2(numVal);
+            if (typeof rounded !== 'number' || !isFinite(rounded)) return val;
+            const mode = forceMode || (window.appSettings && window.appSettings.scoreDecimalMode) || 'max2';
+            return mode === 'fixed2' ? rounded.toFixed(2) : String(rounded);
+        }
+        window.formatScoreValue = formatScoreValue;
+
         function applySettingsToUI(settings) {
             if (!settings || typeof settings !== 'object') return;
             window.appSettings = Object.assign({
                 tampilkanNilai: 'Ya',
+                scoreDecimalMode: 'max2',
                 autoRegradeOnSave: 'Ya',
                 cheatAudioMode: 'hybrid',
                 cheatTtsLoop: 'Ya',
@@ -5456,6 +5486,9 @@
                 studentPortalScoreAccess: 'Tidak'
             }, window.appSettings || {}, settings);
             if (!window.appSettings.tampilkanNilai) window.appSettings.tampilkanNilai = 'Ya';
+            if (!['max2', 'fixed2'].includes(window.appSettings.scoreDecimalMode)) {
+                window.appSettings.scoreDecimalMode = 'max2';
+            }
             if (!window.appSettings.autoRegradeOnSave) window.appSettings.autoRegradeOnSave = 'Ya';
             if (!window.appSettings.cameraTrackerEnabled) window.appSettings.cameraTrackerEnabled = 'Ya';
             if (!window.appSettings.studentPortalScoreAccess) window.appSettings.studentPortalScoreAccess = 'Tidak';
@@ -5478,6 +5511,7 @@
                 ['settingSchoolAddress', settings.schoolAddress || ''],
                 ['settingSignatureUrl', settings.signatureUrl || ''],
                 ['settingTampilkanNilai', window.appSettings.tampilkanNilai],
+                ['settingScoreDecimalMode', window.appSettings.scoreDecimalMode],
                 ['settingAutoRegradeOnSave', window.appSettings.autoRegradeOnSave],
                 ['settingCheatAudioMode', cheatCfg.mode],
                 ['settingCheatTtsLoop', cheatCfg.loop],
@@ -8226,6 +8260,19 @@
                                     <option value="Ya">Ya (Tampilkan Nilai Setelah Ujian)</option>
                                     <option value="Tidak">Tidak (Sembunyikan Nilai)</option>
                                 </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label style="font-weight: bold; margin-bottom: 5px; display: block;">Format Desimal
+                                    Nilai (2 Angka di Belakang Koma)</label>
+                                <select id="settingScoreDecimalMode"
+                                    style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                                    <option value="max2">Maksimal 2 Angka di Belakang Koma (contoh: 80, 51.8, 52.26)</option>
+                                    <option value="fixed2">Selalu 2 Angka di Belakang Koma (contoh: 80.00, 51.80, 52.26)</option>
+                                </select>
+                                <small style="display: block; margin-top: 4px; color: #666;">
+                                    Berlaku di Analisis Butir Soal, Rekap Nilai, Penilaian Essay, Hasil Ujian, Portal Cek Nilai Siswa, dan Ekspor CSV.
+                                </small>
                             </div>
 
                             <div class="input-group">
@@ -17047,7 +17094,12 @@
                                 td.textContent = cell;
                             }
                         } else {
-                            td.textContent = cell;
+                            const hdrName = (headerRow[colIndex] || '').toString().trim();
+                            if (hdrName === 'Total Points' || hdrName === 'Percent' || hdrName === 'Nilai Akhir PG' || hdrName === 'Nilai Essay' || hdrName === 'Nilai Total (Gabungan)') {
+                                td.textContent = (cell !== '' && cell !== null && cell !== undefined) ? formatScoreValue(cell) : cell;
+                            } else {
+                                td.textContent = cell;
+                            }
                         }
                         tr.appendChild(td);
                     });
@@ -17103,7 +17155,7 @@
                 for (let i = 0; i < activeColCount; i++) {
                     const count = correctCounts[i];
                     const percent = totalSiswaStats > 0 ? (count / totalSiswaStats) * 100 : 0;
-                    const percentStr = percent.toFixed(2) + '%';
+                    const percentStr = formatScoreValue(percent) + '%';
 
                     let kategoriStr = '';
                     let bgColor = '';
@@ -17549,8 +17601,16 @@
                 csvContent += formattedHeader.map(escapeCSV).join(',') + "\r\n";
 
                 // Tambahkan data sesuai kolom terlihat
+                const analisisScoreCols = new Set(['Total Points', 'Percent', 'Nilai Akhir PG', 'Nilai Essay', 'Nilai Total (Gabungan)']);
                 state.data.forEach(row => {
-                    csvContent += visibleColIndices.map(colIdx => escapeCSV(row[colIdx])).join(',') + "\r\n";
+                    csvContent += visibleColIndices.map(colIdx => {
+                        const hdrName = (state.header[colIdx] || '').toString().trim();
+                        const val = row[colIdx];
+                        if (analisisScoreCols.has(hdrName) && val !== '' && val !== null && val !== undefined) {
+                            return escapeCSV(formatScoreValue(val));
+                        }
+                        return escapeCSV(val);
+                    }).join(',') + "\r\n";
                 });
 
                 // Hitung jawaban benar untuk soal aktif (1..activeColCount)
@@ -17590,7 +17650,7 @@
 
                     if (pgStartIndex + i < headerRow.length) {
                         rowTotalBenar[pgStartIndex + i] = count;
-                        rowPersentase[pgStartIndex + i] = percent.toFixed(2) + '%';
+                        rowPersentase[pgStartIndex + i] = formatScoreValue(percent) + '%';
                         rowKategori[pgStartIndex + i] = kategoriStr;
                     }
                 }
@@ -17679,16 +17739,16 @@
 
                 const tdPG = document.createElement('td');
                 tdPG.style.textAlign = 'center';
-                tdPG.textContent = idxNilaiPG !== -1 ? row[idxNilaiPG] : '-';
+                tdPG.textContent = idxNilaiPG !== -1 ? formatScoreValue(row[idxNilaiPG]) : '-';
 
                 const tdEssay = document.createElement('td');
                 tdEssay.style.textAlign = 'center';
-                tdEssay.textContent = (row[idxNilaiEssay] !== undefined && row[idxNilaiEssay] !== null && row[idxNilaiEssay] !== '') ? row[idxNilaiEssay] : '0';
+                tdEssay.textContent = (row[idxNilaiEssay] !== undefined && row[idxNilaiEssay] !== null && row[idxNilaiEssay] !== '') ? formatScoreValue(row[idxNilaiEssay]) : '0';
                 tdEssay.id = `cell-essay-${origIndex}`;
 
                 const tdTotal = document.createElement('td');
                 tdTotal.style.textAlign = 'center';
-                tdTotal.textContent = idxNilaiTotal !== -1 ? ((row[idxNilaiTotal] !== undefined && row[idxNilaiTotal] !== null && row[idxNilaiTotal] !== '') ? row[idxNilaiTotal] : '0') : '-';
+                tdTotal.textContent = idxNilaiTotal !== -1 ? ((row[idxNilaiTotal] !== undefined && row[idxNilaiTotal] !== null && row[idxNilaiTotal] !== '') ? formatScoreValue(row[idxNilaiTotal]) : '0') : '-';
                 tdTotal.id = `cell-total-${origIndex}`;
 
                 const tdAksi = document.createElement('td');
@@ -17841,8 +17901,8 @@
 
             // Set input value
             let idxNilaiEssay = currentPenilaianHeader.indexOf('Nilai Essay');
-            if (idxNilaiEssay !== -1 && rowData[idxNilaiEssay]) {
-                document.getElementById('inputNilaiEssayTotal').value = rowData[idxNilaiEssay];
+            if (idxNilaiEssay !== -1 && rowData[idxNilaiEssay] !== undefined && rowData[idxNilaiEssay] !== null && rowData[idxNilaiEssay] !== '') {
+                document.getElementById('inputNilaiEssayTotal').value = roundScore2(rowData[idxNilaiEssay]);
             } else {
                 document.getElementById('inputNilaiEssayTotal').value = '';
             }
@@ -17881,8 +17941,8 @@
 
                             const elEssay = document.getElementById(`cell-essay-${currentPenilaianRowIndex}`);
                             const elTotal = document.getElementById(`cell-total-${currentPenilaianRowIndex}`);
-                            if (elEssay) elEssay.textContent = res.updatedRow[idxNilaiEssay] || '0';
-                            if (elTotal) elTotal.textContent = res.updatedRow[idxNilaiTotal] || '0';
+                            if (elEssay) elEssay.textContent = (res.updatedRow[idxNilaiEssay] !== undefined && res.updatedRow[idxNilaiEssay] !== null && res.updatedRow[idxNilaiEssay] !== '') ? formatScoreValue(res.updatedRow[idxNilaiEssay]) : '0';
+                            if (elTotal) elTotal.textContent = (res.updatedRow[idxNilaiTotal] !== undefined && res.updatedRow[idxNilaiTotal] !== null && res.updatedRow[idxNilaiTotal] !== '') ? formatScoreValue(res.updatedRow[idxNilaiTotal]) : '0';
                         }
                     } else {
                         showNotification(res.message, true);
@@ -18089,18 +18149,21 @@
                     const tr = document.createElement('tr');
                     r.forEach((cell, idx) => {
                         const td = document.createElement('td');
-                        td.textContent = cell;
-                        if (idx > 1 && cell !== '-') { // Nilai
+                        if (idx > 1 && cell !== '-' && cell !== '' && cell !== null && cell !== undefined) { // Nilai
+                            td.textContent = formatScoreValue(cell);
                             td.style.textAlign = 'center';
                             td.style.fontWeight = 'bold';
-                            const num = parseFloat(cell);
+                            const num = parseFloat(roundScore2(cell));
                             if (!isNaN(num) && num < 75) { // Misalnya KKM = 75
                                 td.style.color = '#dc3545';
                             } else {
                                 td.style.color = '#28a745';
                             }
-                        } else if (idx === 0) { // Nama left align
-                            td.style.textAlign = 'left';
+                        } else {
+                            td.textContent = cell;
+                            if (idx === 0) { // Nama left align
+                                td.style.textAlign = 'left';
+                            }
                         }
                         tr.appendChild(td);
                     });
@@ -18123,8 +18186,9 @@
             csvContent += data.header.map(e => `"${String(e).replace(/"/g, '""')}"`).join(",") + "\r\n";
             // Rows
             data.rows.forEach(function (rowArray) {
-                let row = rowArray.map(e => {
-                    let cell = String(e || '');
+                let row = rowArray.map((e, idx) => {
+                    let raw = (e !== undefined && e !== null) ? e : '';
+                    let cell = (idx > 1 && raw !== '-' && raw !== '') ? String(formatScoreValue(raw)) : String(raw);
                     return `"${cell.replace(/"/g, '""')}"`;
                 }).join(",");
                 csvContent += row + "\r\n";
@@ -18322,8 +18386,10 @@
                             const benarEl = document.getElementById('hasilJumlahBenar');
                             const salahEl = document.getElementById('hasilJumlahSalah');
                             const kosongEl = document.getElementById('hasilJumlahKosong');
-                            if (nilaiEl) nilaiEl.textContent = res.nilaiAkhir !== undefined ? res.nilaiAkhir : (res.totalNilai || 0);
-                            if (benarEl) benarEl.textContent = res.benar !== undefined ? res.benar : 0;
+                            const rawNilaiAkhir = res.nilaiAkhir !== undefined ? res.nilaiAkhir : (res.totalNilai || 0);
+                            const rawBenar = res.benar !== undefined ? res.benar : 0;
+                            if (nilaiEl) nilaiEl.textContent = formatScoreValue(rawNilaiAkhir);
+                            if (benarEl) benarEl.textContent = formatScoreValue(rawBenar);
                             if (salahEl) salahEl.textContent = res.salah !== undefined ? res.salah : 0;
                             if (kosongEl) kosongEl.textContent = res.kosong !== undefined ? res.kosong : 0;
                         }
@@ -18619,6 +18685,7 @@
                 schoolAddress: document.getElementById('settingSchoolAddress').value,
                 signatureUrl: document.getElementById('settingSignatureUrl').value,
                 tampilkanNilai: document.getElementById('settingTampilkanNilai') ? document.getElementById('settingTampilkanNilai').value : 'Ya',
+                scoreDecimalMode: document.getElementById('settingScoreDecimalMode') ? document.getElementById('settingScoreDecimalMode').value : 'max2',
                 autoRegradeOnSave: document.getElementById('settingAutoRegradeOnSave') ? document.getElementById('settingAutoRegradeOnSave').value : 'Ya',
                 cameraGlobalMode: document.getElementById('settingCameraGlobalMode') ? document.getElementById('settingCameraGlobalMode').value : 'PerMapel',
                 cameraTrackerEnabled: document.getElementById('settingCameraTrackerEnabled') ? document.getElementById('settingCameraTrackerEnabled').value : 'Ya',
@@ -18635,6 +18702,19 @@
                     if (result && result.success) {
                         showNotification(result.message);
                         applySettingsToUI(settingsData);
+                        try {
+                            if (typeof paginationState !== 'undefined') {
+                                if (paginationState.rekap && Array.isArray(paginationState.rekap.fullHeader) && paginationState.rekap.fullHeader.length > 0 && typeof renderTabelRekap === 'function') {
+                                    renderTabelRekap(null, null, true);
+                                }
+                                if (paginationState.analisis && paginationState.analisis.header && typeof renderTabelAnalisis === 'function') {
+                                    renderTabelAnalisis(null, paginationState.analisis.mapel, true);
+                                }
+                            }
+                            if (typeof filterTablePenilaianEssay === 'function' && Array.isArray(currentPenilaianFullData) && currentPenilaianFullData.length > 0) {
+                                filterTablePenilaianEssay();
+                            }
+                        } catch (e) { }
                     } else {
                         showNotification(result ? result.message : "Terjadi kesalahan", true);
                     }
@@ -18893,7 +18973,7 @@
                     const cheatTitle = res.isCheat ? 'Terindikasi Kecurangan' : 'Integritas Aman / Normal';
 
                     const essayValText = (res.nilaiEssay !== null && res.nilaiEssay !== undefined && res.nilaiEssay !== '')
-                        ? escapeScoreHtml(res.nilaiEssay)
+                        ? escapeScoreHtml(formatScoreValue(res.nilaiEssay))
                         : ((res.tipePenilaian && String(res.tipePenilaian).indexOf('Terpisah') !== -1) ? 'Terpisah' : 'Belum Dinilai');
 
                     let rowsHtml = '';
@@ -18906,8 +18986,8 @@
                         const salahCell = isEssay ? '-' : escapeScoreHtml(item.salah !== null && item.salah !== undefined ? item.salah : 0);
                         const kosongCell = escapeScoreHtml(item.kosong !== null && item.kosong !== undefined ? item.kosong : 0);
                         const skorCell = isEssay
-                            ? (item.percent !== null && item.percent !== undefined ? ('<strong>' + escapeScoreHtml(item.percent) + '</strong>') : ('<span style="font-size:11px; color:#64748b;">' + escapeScoreHtml(item.statusText || '-') + '</span>'))
-                            : ('<strong>' + escapeScoreHtml(item.percent !== null && item.percent !== undefined ? item.percent : 0) + '</strong> <span style="font-size:10.5px; color:#64748b;">(' + escapeScoreHtml(item.earnedPoints) + '/' + escapeScoreHtml(item.maxPoints) + ')</span>');
+                            ? (item.percent !== null && item.percent !== undefined ? ('<strong>' + escapeScoreHtml(formatScoreValue(item.percent)) + '</strong>') : ('<span style="font-size:11px; color:#64748b;">' + escapeScoreHtml(item.statusText || '-') + '</span>'))
+                            : ('<strong>' + escapeScoreHtml(formatScoreValue(item.percent !== null && item.percent !== undefined ? item.percent : 0)) + '</strong> <span style="font-size:10.5px; color:#64748b;">(' + escapeScoreHtml(formatScoreValue(item.earnedPoints)) + '/' + escapeScoreHtml(item.maxPoints) + ')</span>');
 
                         rowsHtml += '<tr>' +
                             '<td style="font-weight:700; color:#0f172a;">' + escapeScoreHtml(item.label || item.code || '-') + '</td>' +
@@ -18941,11 +19021,11 @@
                         '  <div class="score-summary-grid">' +
                         '    <div class="score-summary-box total">' +
                         '      <div class="score-summary-label">Skor Nilai Total</div>' +
-                        '      <div class="score-summary-val">' + escapeScoreHtml(res.skorTotal !== undefined ? res.skorTotal : 0) + '</div>' +
+                        '      <div class="score-summary-val">' + escapeScoreHtml(formatScoreValue(res.skorTotal !== undefined ? res.skorTotal : 0)) + '</div>' +
                         '    </div>' +
                         '    <div class="score-summary-box">' +
                         '      <div class="score-summary-label">Nilai Akhir PG/Non-Essay</div>' +
-                        '      <div class="score-summary-val" style="color:#1e40af;">' + escapeScoreHtml(res.nilaiAkhirPG !== undefined ? res.nilaiAkhirPG : 0) + '</div>' +
+                        '      <div class="score-summary-val" style="color:#1e40af;">' + escapeScoreHtml(formatScoreValue(res.nilaiAkhirPG !== undefined ? res.nilaiAkhirPG : 0)) + '</div>' +
                         '    </div>' +
                         '    <div class="score-summary-box">' +
                         '      <div class="score-summary-label">Nilai Essay</div>' +
