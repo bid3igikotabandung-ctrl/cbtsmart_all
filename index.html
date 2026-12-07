@@ -1060,6 +1060,28 @@
             color: var(--text-primary) !important;
         }
 
+        html[data-theme="dark"] .admin-mobile-logout-btn {
+            background: rgba(239, 68, 68, 0.16) !important;
+            border-color: rgba(239, 68, 68, 0.4) !important;
+            color: #fca5a5 !important;
+        }
+
+        html[data-theme="dark"] .admin-bottom-nav {
+            background: rgba(17, 24, 39, 0.96) !important;
+            border-top-color: var(--border-color) !important;
+            box-shadow: 0 -6px 22px rgba(2, 6, 23, 0.45) !important;
+        }
+
+        html[data-theme="dark"] .admin-bottom-nav-btn.bnav-logout {
+            color: #f87171 !important;
+        }
+
+        html[data-theme="dark"] .admin-sidebar-logout-btn {
+            background: rgba(239, 68, 68, 0.16) !important;
+            border-color: rgba(239, 68, 68, 0.35) !important;
+            color: #fca5a5 !important;
+        }
+
         html[data-theme="dark"] .admin-kpi-card,
         html[data-theme="dark"] .active-monitor-card,
         html[data-theme="dark"] .admin-main-inner>div>div[style*="background: white"],
@@ -3622,8 +3644,11 @@
         /* Admin Dashboard Styles */
         #adminCard {
             position: fixed;
+            inset: 0;
             top: 0;
             left: 0;
+            right: 0;
+            bottom: 0;
             width: 100% !important;
             max-width: 100vw !important;
             height: 100% !important;
@@ -3635,6 +3660,51 @@
             margin: 0;
             padding: 0;
             overflow: hidden;
+        }
+
+        .admin-mobile-logout-btn {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border-radius: 10px;
+            border: 1px solid #fecaca;
+            background: #fef2f2;
+            color: #dc2626;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .admin-mobile-logout-btn:hover {
+            background: #fee2e2;
+        }
+
+        .admin-sidebar-logout-btn {
+            padding: 7px 12px;
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fee2e2;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+
+        .admin-sidebar-logout-btn:hover {
+            background: #fee2e2;
+        }
+
+        .admin-bottom-nav-reveal-btn {
+            display: none;
         }
 
         /* Admin Layout Structure */
@@ -3975,19 +4045,28 @@
             }
 
             .admin-topbar {
-                padding: 12px 14px !important;
+                padding: 10px 12px !important;
+                gap: 8px !important;
+                flex-wrap: nowrap !important;
             }
 
             .admin-topbar h1 {
-                font-size: 16px !important;
+                font-size: 15px !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
             .admin-topbar-school {
                 display: none !important;
             }
 
+            .admin-mobile-logout-btn {
+                display: inline-flex !important;
+            }
+
             .admin-main-inner {
-                padding: 14px 12px 88px !important;
+                padding: 14px 12px 92px !important;
             }
 
             .admin-bottom-nav {
@@ -3996,14 +4075,71 @@
                 left: 0;
                 right: 0;
                 bottom: 0;
-                height: 62px;
-                padding-bottom: env(safe-area-inset-bottom, 0px);
-                background: var(--bg-surface);
+                height: auto;
+                min-height: 60px;
+                padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+                gap: 4px;
+                background: rgba(255, 255, 255, 0.97);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
                 border-top: 1px solid var(--border-color);
-                box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.10);
-                z-index: 9990;
+                box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12);
+                z-index: 9995;
                 align-items: stretch;
-                justify-content: space-around;
+                justify-content: flex-start;
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                scroll-snap-type: x proximity;
+                transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease;
+                will-change: transform;
+            }
+
+            .admin-bottom-nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .admin-bottom-nav.nav-hidden {
+                transform: translateY(calc(100% + 18px));
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .admin-bottom-nav-btn {
+                flex: 0 0 auto;
+                min-width: 68px;
+                max-width: 90px;
+                padding: 6px 8px;
+                border-radius: 10px;
+                scroll-snap-align: center;
+            }
+
+            .admin-bottom-nav-btn.bnav-logout {
+                color: #dc2626;
+            }
+
+            .admin-bottom-nav-reveal-btn {
+                position: fixed;
+                right: 14px;
+                bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+                z-index: 9994;
+                align-items: center;
+                gap: 6px;
+                padding: 9px 14px;
+                border-radius: 999px;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                background: var(--accent);
+                color: #ffffff;
+                font-size: 12px;
+                font-weight: 700;
+                cursor: pointer;
+                box-shadow: 0 6px 20px rgba(15, 23, 42, 0.24);
+                transition: transform 0.2s ease, opacity 0.2s ease;
+            }
+
+            .admin-bottom-nav-reveal-btn.show {
+                display: inline-flex !important;
             }
 
             .admin-content {
@@ -4181,6 +4317,15 @@
         }
 
         @media (max-width: 480px) {
+
+            #adminThemeToggleBtn #adminThemeLabel,
+            .menu-toggle span {
+                display: none !important;
+            }
+
+            .admin-topbar h1 {
+                font-size: 14px !important;
+            }
 
             #adminTabManajemen>div:first-child button,
             #adminTabSiswa>div:first-child button,
@@ -5947,15 +6092,23 @@
 
                             const btnTabGuru = document.getElementById('btnTabGuru');
                             const btnTabPengaturan = document.getElementById('btnTabPengaturan');
+                            const bnavGuru = document.getElementById('bnav-guru');
+                            const bnavPengaturan = document.getElementById('bnav-pengaturan');
                             if (window.adminRole === 'admin') {
                                 if (btnTabGuru) btnTabGuru.style.display = 'none';
                                 if (btnTabPengaturan) btnTabPengaturan.style.display = 'none';
+                                if (bnavGuru) bnavGuru.style.display = 'none';
+                                if (bnavPengaturan) bnavPengaturan.style.display = 'none';
                             } else {
                                 if (btnTabGuru) btnTabGuru.style.display = 'block';
                                 if (btnTabPengaturan) btnTabPengaturan.style.display = 'block';
+                                if (bnavGuru) bnavGuru.style.display = '';
+                                if (bnavPengaturan) bnavPengaturan.style.display = '';
                             }
 
                             document.getElementById('adminCard').style.display = 'block';
+                            if (typeof initAdminBottomNavAutoHide === 'function') initAdminBottomNavAutoHide();
+                            if (typeof showAdminBottomNav === 'function') showAdminBottomNav();
                             if (typeof renderAdminMapel === 'function') renderAdminMapel(result.mapels);
                             if (typeof renderAdminAvatar === 'function') renderAdminAvatar(result.nama);
                             if (typeof switchAdminTab === 'function') switchAdminTab('dashboard');
@@ -6188,7 +6341,7 @@
 
     <!-- Admin Dashboard Card -->
     <div id="adminCard"
-        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9999; background: #f8fafc; margin: 0; padding: 0;">
+        style="display: none; position: fixed; inset: 0; z-index: 9999; background: #f8fafc; margin: 0; padding: 0;">
         <div class="admin-layout">
             <!-- Overlay untuk sidebar mobile -->
             <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
@@ -6214,7 +6367,7 @@
                 </div>
 
                 <!-- Menu Items -->
-                <div class="admin-tabs" style="flex: 1; padding: 10px 12px 16px; overflow-y: auto;">
+                <div class="admin-tabs" style="flex: 1 1 auto; min-height: 0; padding: 10px 12px 16px; overflow-y: auto;">
                     <p class="sidebar-section-label">Navigasi CBT</p>
                     <button class="tab-btn active" onclick="switchAdminTab('dashboard')" id="btnTabDashboard">
                         <span class="tab-btn-left"><i class="fas fa-home"></i> <span>Dashboard</span></span>
@@ -6266,7 +6419,7 @@
 
                 <!-- User & Logout -->
                 <div
-                    style="padding: 12px 14px; border-top: 1px solid #f1f5f9; background: #ffffff; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                    style="padding: 12px 14px; border-top: 1px solid #f1f5f9; background: #ffffff; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;">
                     <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
                         <div id="adminUserUI" class="avatar-group" title="Admin"
                             style="margin-right: 0; flex-shrink: 0;">
@@ -6281,10 +6434,9 @@
                                 Panel Proktor & Admin</div>
                         </div>
                     </div>
-                    <button onclick="adminLogout()" title="Logout"
-                        style="width: 34px; height: 34px; background: #fef2f2; color: #dc2626; border: 1px solid #fee2e2; border-radius: 9px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s;"
-                        onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='#fef2f2'">
+                    <button type="button" class="admin-sidebar-logout-btn" onclick="adminLogout()" title="Keluar / Logout">
                         <i class="fas fa-sign-out-alt"></i>
+                        <span>Keluar</span>
                     </button>
                 </div>
             </div>
@@ -6311,11 +6463,16 @@
                             </h1>
                         </div>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
                         <button id="adminThemeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()"
                             title="Ganti Tema Terang / Gelap">
                             <i class="fas fa-moon" id="adminThemeIcon"></i>
                             <span id="adminThemeLabel">Gelap</span>
+                        </button>
+                        <button type="button" id="adminTopbarLogoutBtn" class="admin-mobile-logout-btn"
+                            onclick="adminLogout()" title="Keluar dari Panel Admin">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Keluar</span>
                         </button>
                         <div class="admin-topbar-school"
                             style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 14px; max-width: 340px;">
@@ -8589,7 +8746,7 @@
 
                 </div> <!-- End of admin-main-inner -->
             </div> <!-- End of admin-content -->
-            <nav id="adminBottomNav" class="admin-bottom-nav" aria-label="Navigasi Cepat Admin">
+            <nav id="adminBottomNav" class="admin-bottom-nav" aria-label="Menu Bar Admin">
                 <button type="button" class="admin-bottom-nav-btn active" id="bnav-dashboard"
                     onclick="switchAdminTab('dashboard')">
                     <i class="fas fa-home"></i>
@@ -8600,20 +8757,62 @@
                     <i class="fas fa-tasks"></i>
                     <span>Soal</span>
                 </button>
-                <button type="button" class="admin-bottom-nav-btn" id="bnav-siswa" onclick="switchAdminTab('siswa')">
+                <button type="button" class="admin-bottom-nav-btn" id="bnav-siswa"
+                    onclick="switchAdminTab('siswa')">
                     <i class="fas fa-users"></i>
                     <span>Siswa</span>
+                </button>
+                <button type="button" class="admin-bottom-nav-btn" id="bnav-guru"
+                    onclick="switchAdminTab('guru')">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Guru</span>
                 </button>
                 <button type="button" class="admin-bottom-nav-btn" id="bnav-analisis"
                     onclick="switchAdminTab('analisis')">
                     <i class="fas fa-chart-bar"></i>
                     <span>Analisis</span>
                 </button>
-                <button type="button" class="admin-bottom-nav-btn" id="bnav-menu" onclick="toggleSidebar()">
-                    <i class="fas fa-bars"></i>
-                    <span>Menu</span>
+                <button type="button" class="admin-bottom-nav-btn" id="bnav-rekap"
+                    onclick="switchAdminTab('rekap')">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Rekap</span>
+                </button>
+                <button type="button" class="admin-bottom-nav-btn" id="bnav-penilaian-essay"
+                    onclick="switchAdminTab('penilaian-essay')">
+                    <i class="fas fa-edit"></i>
+                    <span>Essay</span>
+                </button>
+                <button type="button" class="admin-bottom-nav-btn" id="bnav-berita-acara"
+                    onclick="switchAdminTab('berita-acara')">
+                    <i class="fas fa-file-signature"></i>
+                    <span>Berita Acara</span>
+                </button>
+                <button type="button" class="admin-bottom-nav-btn" id="bnav-daftar-hadir"
+                    onclick="switchAdminTab('daftar-hadir')">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Daftar Hadir</span>
+                </button>
+                <button type="button" class="admin-bottom-nav-btn" id="bnav-pengaturan"
+                    onclick="switchAdminTab('pengaturan')">
+                    <i class="fas fa-cog"></i>
+                    <span>Pengaturan</span>
+                </button>
+                <button type="button" class="admin-bottom-nav-btn" id="bnav-tutorial"
+                    onclick="switchAdminTab('tutorial')">
+                    <i class="fas fa-book"></i>
+                    <span>Tutorial</span>
+                </button>
+                <button type="button" class="admin-bottom-nav-btn bnav-logout" id="bnav-logout"
+                    onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Keluar</span>
                 </button>
             </nav>
+            <button type="button" id="adminBottomNavRevealBtn" class="admin-bottom-nav-reveal-btn"
+                onclick="showAdminBottomNav()" title="Tampilkan Menu Bawah">
+                <i class="fas fa-chevron-up"></i>
+                <span>Menu</span>
+            </button>
         </div> <!-- End of admin-layout -->
     </div>
 
@@ -13777,6 +13976,8 @@
         }
 
         function adminLogout() {
+            toggleSidebar(false);
+            if (typeof showAdminBottomNav === 'function') showAdminBottomNav();
             const passInput = document.getElementById('password');
             if (passInput) {
                 passInput.value = '';
@@ -13786,6 +13987,45 @@
             document.getElementById('adminCard').style.display = 'none';
             document.getElementById('loginCard').style.display = 'block';
             showNotification('Berhasil logout dari Admin Panel');
+        }
+
+        function showAdminBottomNav() {
+            const nav = document.getElementById('adminBottomNav');
+            const revealBtn = document.getElementById('adminBottomNavRevealBtn');
+            if (nav) nav.classList.remove('nav-hidden');
+            if (revealBtn) revealBtn.classList.remove('show');
+        }
+
+        function hideAdminBottomNav() {
+            if (window.innerWidth > 768) return;
+            const nav = document.getElementById('adminBottomNav');
+            const revealBtn = document.getElementById('adminBottomNavRevealBtn');
+            if (nav) nav.classList.add('nav-hidden');
+            if (revealBtn) revealBtn.classList.add('show');
+        }
+
+        function initAdminBottomNavAutoHide() {
+            const mainInner = document.querySelector('#adminCard .admin-main-inner');
+            if (!mainInner || mainInner.dataset.bnavAutoHideBound === '1') return;
+            mainInner.dataset.bnavAutoHideBound = '1';
+
+            let lastScrollTop = mainInner.scrollTop || 0;
+            mainInner.addEventListener('scroll', function () {
+                if (window.innerWidth > 768) {
+                    showAdminBottomNav();
+                    return;
+                }
+                const currentTop = mainInner.scrollTop || 0;
+                const delta = currentTop - lastScrollTop;
+                const nearBottom = (currentTop + mainInner.clientHeight) >= (mainInner.scrollHeight - 28);
+
+                if (currentTop <= 20 || nearBottom || delta < -8) {
+                    showAdminBottomNav();
+                } else if (delta > 12 && currentTop > 48) {
+                    hideAdminBottomNav();
+                }
+                lastScrollTop = currentTop;
+            }, { passive: true });
         }
 
         function toggleSidebar(forceState) {
@@ -13907,11 +14147,24 @@
                 'dashboard': 'bnav-dashboard',
                 'manajemen': 'bnav-manajemen',
                 'siswa': 'bnav-siswa',
-                'analisis': 'bnav-analisis'
+                'guru': 'bnav-guru',
+                'analisis': 'bnav-analisis',
+                'rekap': 'bnav-rekap',
+                'penilaian-essay': 'bnav-penilaian-essay',
+                'berita-acara': 'bnav-berita-acara',
+                'daftar-hadir': 'bnav-daftar-hadir',
+                'pengaturan': 'bnav-pengaturan',
+                'tutorial': 'bnav-tutorial'
             };
-            const activeBnavId = bnavDirectMap[tabName] || 'bnav-menu';
-            const activeBnavEl = document.getElementById(activeBnavId);
-            if (activeBnavEl) activeBnavEl.classList.add('active');
+            const activeBnavId = bnavDirectMap[tabName];
+            const activeBnavEl = activeBnavId ? document.getElementById(activeBnavId) : null;
+            if (activeBnavEl) {
+                activeBnavEl.classList.add('active');
+                try {
+                    activeBnavEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                } catch (e) { }
+            }
+            if (typeof showAdminBottomNav === 'function') showAdminBottomNav();
 
             const mainInner = document.querySelector('#adminCard .admin-main-inner');
             if (mainInner) mainInner.scrollTop = 0;
