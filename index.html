@@ -5586,7 +5586,9 @@
                 cameraAwayGraceSec: '5',
                 cameraSampleMs: '1200',
                 studentPortalScoreAccess: 'Tidak',
-                studentPortalScoreFilterMode: 'semua'
+                studentPortalScoreFilterMode: 'semua',
+                schoolHeaderText: '',
+                academicYear: ''
             }, window.appSettings || {}, settings);
             if (!window.appSettings.tampilkanNilai) window.appSettings.tampilkanNilai = 'Ya';
             if (!['max2', 'fixed2'].includes(window.appSettings.scoreDecimalMode)) {
@@ -5613,6 +5615,8 @@
                 ['settingAppSubtitle', settings.appSubtitle || ''],
                 ['settingBackgroundUrl', settings.backgroundUrl || ''],
                 ['settingSchoolName', settings.schoolName || ''],
+                ['settingSchoolHeaderText', settings.schoolHeaderText || ''],
+                ['settingAcademicYear', settings.academicYear || ''],
                 ['settingPrincipalName', settings.principalName || ''],
                 ['settingSchoolAddress', settings.schoolAddress || ''],
                 ['settingSignatureUrl', settings.signatureUrl || ''],
@@ -8328,11 +8332,31 @@
                             </div>
 
                             <div class="input-group">
+                                <label style="font-weight: bold; margin-bottom: 5px; display: block;">Instansi / Kop
+                                    Dinas (Header Surat)</label>
+                                <input type="text" id="settingSchoolHeaderText"
+                                    style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;"
+                                    placeholder="Contoh: DINAS PENDIDIKAN PROVINSI JAWA BARAT / KOTA BANDUNG">
+                                <small style="display: block; margin-top: 4px; color: #666;">
+                                    Tampil di baris paling atas kop Berita Acara &amp; Daftar Hadir. Kosongkan jika
+                                    tidak ingin menampilkan nama dinas/instansi.
+                                </small>
+                            </div>
+
+                            <div class="input-group">
                                 <label style="font-weight: bold; margin-bottom: 5px; display: block;">Nama
                                     Sekolah</label>
                                 <input type="text" id="settingSchoolName"
                                     style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;"
                                     placeholder="Nama Sekolah Anda">
+                            </div>
+
+                            <div class="input-group">
+                                <label style="font-weight: bold; margin-bottom: 5px; display: block;">Tahun
+                                    Pelajaran (Kop Surat)</label>
+                                <input type="text" id="settingAcademicYear"
+                                    style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;"
+                                    placeholder="Contoh: 2026/2027 atau TAHUN PELAJARAN 2026/2027">
                             </div>
 
                             <div class="input-group">
@@ -14998,20 +15022,52 @@
             return (name || '').trim();
         }
 
-        function getSchoolAddress() {
-            let addr = '';
-            if (window.currentBaData && window.currentBaData.pengaturan && window.currentBaData.pengaturan.schoolAddress) {
-                addr = window.currentBaData.pengaturan.schoolAddress;
-            } else if (window.currentDhData && window.currentDhData.pengaturan && window.currentDhData.pengaturan.schoolAddress) {
-                addr = window.currentDhData.pengaturan.schoolAddress;
-            } else if (document.getElementById('settingSchoolAddress') && document.getElementById('settingSchoolAddress').value.trim()) {
-                addr = document.getElementById('settingSchoolAddress').value.trim();
-            } else if (window.appSettings && window.appSettings.schoolAddress) {
-                addr = window.appSettings.schoolAddress;
-            } else if (window.__initialSettings && window.__initialSettings.schoolAddress) {
-                addr = window.__initialSettings.schoolAddress;
+        function escapeAdminPrintHtml(str) {
+            return String(str === null || str === undefined ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getSchoolSettingValue(settingKey, inputId) {
+            const inputEl = inputId ? document.getElementById(inputId) : null;
+            const liveSources = [
+                window.currentBaData && window.currentBaData.pengaturan,
+                window.currentDhData && window.currentDhData.pengaturan,
+                window.appSettings
+            ];
+            for (const src of liveSources) {
+                if (src && Object.prototype.hasOwnProperty.call(src, settingKey) && src[settingKey] !== undefined && src[settingKey] !== null) {
+                    return String(src[settingKey]).trim();
+                }
             }
-            return (addr || '').trim();
+            if (inputEl && inputEl.value.trim() !== '') {
+                return inputEl.value.trim();
+            }
+            const fallbackSources = [window.__initialSettings, window.initialSettings];
+            for (const src of fallbackSources) {
+                if (src && src[settingKey] !== undefined && src[settingKey] !== null && String(src[settingKey]).trim() !== '') {
+                    return String(src[settingKey]).trim();
+                }
+            }
+            return '';
+        }
+
+        function getSchoolHeaderText() {
+            return getSchoolSettingValue('schoolHeaderText', 'settingSchoolHeaderText');
+        }
+
+        function getAcademicYearText() {
+            const raw = getSchoolSettingValue('academicYear', 'settingAcademicYear');
+            if (!raw) return 'TAHUN PELAJARAN 2025/2026';
+            if (/^(tahun|semester)/i.test(raw)) return raw.toUpperCase();
+            return 'TAHUN PELAJARAN ' + raw.toUpperCase();
+        }
+
+        function getSchoolAddress() {
+            return getSchoolSettingValue('schoolAddress', 'settingSchoolAddress');
         }
 
         function formatTanggalIndo(dateStr) {
@@ -15644,6 +15700,11 @@
                 tidakHadirRows = `<div style="font-style: italic; color: #555; padding: 6px 0; font-size: 12.5px;">- Nihil -</div>`;
             }
 
+            const kopInstansi = escapeAdminPrintHtml(getSchoolHeaderText());
+            const tahunPelajaran = escapeAdminPrintHtml(getAcademicYearText());
+            const safeNamaSekolah = escapeAdminPrintHtml(namaSekolah);
+            const safeAlamatSekolah = escapeAdminPrintHtml(alamatSekolah);
+
             sheet.innerHTML = `
                 <!-- KOP RESMI SEKOLAH -->
                 <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 16px;">
@@ -15651,18 +15712,18 @@
                         <img src="${logoUrl}" style="max-width: 75px; max-height: 75px; object-fit: contain;" alt="Logo Sekolah" onerror="this.onerror=null; this.src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEga8iu5_hzK50eqht7MuQC8lykKThY1txnVRFbjt5_S0FhUiMSf-FuO0cATQ70ZbgSZfdd92D0wk33qCop3PZApN0JGtw3nM0emKBcwBS5RqepTutY7Z4Rnauo7tF8lBHJaoYOc4jY4nndoWHg25vHU78Zt0lQ8aDTJDm2tUOagTXe9QmdvryS9Od3noMg/s320/Logo%20SMAPI%20Remaker%20Vertikal.png';">
                     </div>
                     <div style="flex: 1; text-align: center; padding: 0 10px;">
-                        <div style="font-size: 13px; font-weight: bold; letter-spacing: 0.5px;">DINAS PENDIDIKAN PROVINSI JAWA BARAT</div>
-                        <div style="font-size: 16px; font-weight: bold; letter-spacing: 0.8px; margin: 3px 0;">${namaSekolah}</div>
-                        ${alamatSekolah ? `<div style="font-size: 11px; font-style: italic; margin-bottom: 2px;">${alamatSekolah}</div>` : ''}
+                        ${kopInstansi ? `<div style="font-size: 13px; font-weight: bold; letter-spacing: 0.5px;">${kopInstansi}</div>` : ''}
+                        <div style="font-size: 16px; font-weight: bold; letter-spacing: 0.8px; margin: 3px 0;">${safeNamaSekolah}</div>
+                        ${safeAlamatSekolah ? `<div style="font-size: 11px; font-style: italic; margin-bottom: 2px;">${safeAlamatSekolah}</div>` : ''}
                         <div style="font-size: 13px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase;">BERITA ACARA PELAKSANAAN ASESMEN / UJIAN BERBASIS KOMPUTER (CBT)</div>
-                        <div style="font-size: 12px; font-weight: bold;">TAHUN PELAJARAN 2025/2026</div>
+                        ${tahunPelajaran ? `<div style="font-size: 12px; font-weight: bold;">${tahunPelajaran}</div>` : ''}
                     </div>
                     <div style="width: 80px; text-align: center;"></div>
                 </div>
 
                 <!-- PARAGRAF PEMBUKA -->
                 <p style="text-align: justify; margin: 0 0 14px 0; text-indent: 35px; line-height: 1.6;">
-                    Pada ${tglObj.narasi}, di <b>${namaSekolah}</b>, telah diselenggarakan Ujian Berbasis Komputer (CBT CBT Smart) dengan rincian data pelaksanaan sebagai berikut:
+                    Pada ${tglObj.narasi}, di <b>${safeNamaSekolah}</b>, telah diselenggarakan Ujian Berbasis Komputer (CBT) dengan rincian data pelaksanaan sebagai berikut:
                 </p>
 
                 <!-- TABEL RINCIAN PELAKSANAAN UJIAN -->
@@ -15895,6 +15956,10 @@
                     </div>
                 `;
 
+                const kopInstansiDh = escapeAdminPrintHtml(getSchoolHeaderText());
+                const tahunPelajaranDh = escapeAdminPrintHtml(getAcademicYearText());
+                const safeNamaSekolahDh = escapeAdminPrintHtml(namaSekolah);
+
                 sheetDiv.innerHTML = `
                     <!-- KOP DAFTAR HADIR -->
                     <div style="display: flex; align-items: center; border-bottom: 2.5px solid #000; padding-bottom: 8px; margin-bottom: 12px;">
@@ -15902,10 +15967,10 @@
                             <img src="${logoUrl}" style="max-width: 65px; max-height: 65px; object-fit: contain;" alt="Logo" onerror="this.onerror=null; this.src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEga8iu5_hzK50eqht7MuQC8lykKThY1txnVRFbjt5_S0FhUiMSf-FuO0cATQ70ZbgSZfdd92D0wk33qCop3PZApN0JGtw3nM0emKBcwBS5RqepTutY7Z4Rnauo7tF8lBHJaoYOc4jY4nndoWHg25vHU78Zt0lQ8aDTJDm2tUOagTXe9QmdvryS9Od3noMg/s320/Logo%20SMAPI%20Remaker%20Vertikal.png';">
                         </div>
                         <div style="flex: 1; text-align: center; padding: 0 10px;">
-                            <div style="font-size: 12px; font-weight: bold;">DINAS PENDIDIKAN PROVINSI JAWA BARAT</div>
-                            <div style="font-size: 15px; font-weight: bold; margin: 2px 0;">${namaSekolah}</div>
+                            ${kopInstansiDh ? `<div style="font-size: 12px; font-weight: bold;">${kopInstansiDh}</div>` : ''}
+                            <div style="font-size: 15px; font-weight: bold; margin: 2px 0;">${safeNamaSekolahDh}</div>
                             <div style="font-size: 13px; font-weight: bold; text-transform: uppercase;">DAFTAR HADIR ASESMEN / UJIAN BERBASIS KOMPUTER (CBT)</div>
-                            <div style="font-size: 11px; font-weight: bold;">TAHUN PELAJARAN 2025/2026</div>
+                            ${tahunPelajaranDh ? `<div style="font-size: 11px; font-weight: bold;">${tahunPelajaranDh}</div>` : ''}
                         </div>
                         <div style="width: 70px; text-align: right; font-size: 11px; color: #444;">
                             Hal. <b>${page}</b> / ${totalPages}
@@ -18800,6 +18865,8 @@
                 appSubtitle: document.getElementById('settingAppSubtitle').value,
                 backgroundUrl: document.getElementById('settingBackgroundUrl').value,
                 schoolName: document.getElementById('settingSchoolName').value,
+                schoolHeaderText: document.getElementById('settingSchoolHeaderText') ? document.getElementById('settingSchoolHeaderText').value : '',
+                academicYear: document.getElementById('settingAcademicYear') ? document.getElementById('settingAcademicYear').value : '',
                 principalName: document.getElementById('settingPrincipalName').value,
                 schoolAddress: document.getElementById('settingSchoolAddress').value,
                 signatureUrl: document.getElementById('settingSignatureUrl').value,
@@ -18823,6 +18890,14 @@
                         showNotification(result.message);
                         applySettingsToUI(settingsData);
                         try {
+                            if (window.currentBaData && window.currentBaData.pengaturan) {
+                                Object.assign(window.currentBaData.pengaturan, settingsData);
+                            }
+                            if (window.currentDhData && window.currentDhData.pengaturan) {
+                                Object.assign(window.currentDhData.pengaturan, settingsData);
+                            }
+                            if (typeof updateBaPreview === 'function') updateBaPreview();
+                            if (typeof updateDhPreview === 'function') updateDhPreview();
                             if (typeof paginationState !== 'undefined') {
                                 if (paginationState.rekap && Array.isArray(paginationState.rekap.fullHeader) && paginationState.rekap.fullHeader.length > 0 && typeof renderTabelRekap === 'function') {
                                     renderTabelRekap(null, null, true);
