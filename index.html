@@ -7753,10 +7753,9 @@
                                 <button onclick="document.getElementById('importExcelSiswa').click()"
                                     style="padding: 8px 15px; background: #17a2b8; color: white; border: none; border-radius: 8px; cursor: pointer;"><i
                                         class="fas fa-file-excel"></i> Import Excel</button>
-                                <a href="https://docs.google.com/spreadsheets/d/1SD_-cvTTUOQxad7-YAcQju54Y_uDy16I7B7A03aGFRI/copy"
-                                    target="_blank"
-                                    style="display: inline-block; padding: 8px 15px; background: #ffc107; color: #333; text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: 500;"><i
-                                        class="fas fa-file-download"></i> Template Siswa</a>
+                                <button type="button" onclick="downloadTemplateExcelSiswa()"
+                                    style="padding: 8px 15px; background: #ffc107; color: #333; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;"><i
+                                        class="fas fa-file-download"></i> Template Excel Siswa</button>
                                 <button onclick="cetakKartuSiswa()" id="btnCetakSiswa"
                                     style="padding: 8px 15px; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer;"><i
                                         class="fas fa-print"></i> Cetak Kartu Terpilih</button>
@@ -7857,10 +7856,9 @@
                                 <button onclick="document.getElementById('importExcelGuru').click()"
                                     style="padding: 8px 15px; background: #17a2b8; color: white; border: none; border-radius: 8px; cursor: pointer;"><i
                                         class="fas fa-file-excel"></i> Import Excel</button>
-                                <a href="https://docs.google.com/spreadsheets/d/1hlvGlaLX1ajoSj2kph1NvXUzwcbiefZEOr5_Rp-qtng/copy"
-                                    target="_blank"
-                                    style="display: inline-block; padding: 8px 15px; background: #ffc107; color: #333; text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: 500;"><i
-                                        class="fas fa-file-download"></i> Template Guru</a>
+                                <button type="button" onclick="downloadTemplateExcelGuru()"
+                                    style="padding: 8px 15px; background: #ffc107; color: #333; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;"><i
+                                        class="fas fa-file-download"></i> Template Excel Guru</button>
                             </div>
                             <button onclick="fetchGuruData()" id="btnRefreshGuru"
                                 style="padding: 8px 15px; background: #6c757d; color: white; border: none; border-radius: 8px; cursor: pointer;"><i
@@ -14581,15 +14579,22 @@
                 const firstSheetName = workbook.SheetNames[0];
                 const worksheet = workbook.Sheets[firstSheetName];
 
-                // Convert to JSON
-                const json = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+                // Convert to JSON (raw: false menjaga nol di depan Password/Sesi tetap utuh sebagai teks)
+                const json = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: false, defval: '' });
 
                 // Skip header and empty rows
                 const dataArray = [];
                 for (let i = 1; i < json.length; i++) {
                     const row = json[i];
-                    if (row && row.length >= 2 && row[0] && row[1]) {
-                        dataArray.push([row[0], row[1], row[2] || '', row[3] || '', row[4] || 'Tidak ada']);
+                    const kelas = row && row[0] !== undefined ? String(row[0]).trim() : '';
+                    const nama = row && row[1] !== undefined ? String(row[1]).trim() : '';
+                    if (kelas && nama) {
+                        const password = row[2] !== undefined ? String(row[2]).trim() : '';
+                        const linkFoto = row[3] !== undefined ? String(row[3]).trim() : '';
+                        const menu = (row[4] !== undefined ? String(row[4]).trim() : '') || 'Tidak ada';
+                        const ruang = (row[5] !== undefined ? String(row[5]).trim() : '') || 'R1';
+                        const sesi = (row[6] !== undefined ? String(row[6]).trim() : '') || '1';
+                        dataArray.push([kelas, nama, password, linkFoto, menu, ruang, sesi]);
                     }
                 }
 
@@ -15038,15 +15043,20 @@
                 const firstSheetName = workbook.SheetNames[0];
                 const worksheet = workbook.Sheets[firstSheetName];
 
-                // Convert to JSON
-                const json = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+                // Convert to JSON (raw: false menjaga teks password tetap utuh)
+                const json = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: false, defval: '' });
 
                 // Skip header and empty rows
                 const dataArray = [];
                 for (let i = 1; i < json.length; i++) {
                     const row = json[i];
-                    if (row && row.length >= 2 && row[0] && row[1]) {
-                        dataArray.push([row[0], row[1], row[2] || '']);
+                    const username = row && row[0] !== undefined ? String(row[0]).trim() : '';
+                    const mapel = row && row[1] !== undefined ? String(row[1]).trim() : '';
+                    if (username && mapel) {
+                        const password = row[2] !== undefined ? String(row[2]).trim() : '';
+                        const aksesRaw = row[3] !== undefined ? String(row[3]).trim().toLowerCase() : '';
+                        const akses = aksesRaw === 'super admin' ? 'super admin' : 'admin';
+                        dataArray.push([username, mapel, password, akses]);
                     }
                 }
 
@@ -21063,11 +21073,74 @@
             ];
         }
 
-        function downloadTemplateExcelSoal() {
+        function exportExcelWorkbookTemplate(fileName, mainSheetName, mainRows, mainCols, panduanRows, panduanCols) {
             if (typeof XLSX === 'undefined') {
                 showNotification('Library Excel sedang dimuat, silakan coba lagi sebentar.', true);
                 return;
             }
+            const ws = XLSX.utils.json_to_sheet(mainRows);
+            if (Array.isArray(mainCols)) ws['!cols'] = mainCols;
+
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, mainSheetName);
+
+            if (Array.isArray(panduanRows) && panduanRows.length > 0) {
+                const wsPanduan = XLSX.utils.json_to_sheet(panduanRows);
+                if (Array.isArray(panduanCols)) wsPanduan['!cols'] = panduanCols;
+                XLSX.utils.book_append_sheet(wb, wsPanduan, 'Panduan');
+            }
+
+            XLSX.writeFile(wb, fileName);
+        }
+
+        function downloadTemplateExcelSiswa() {
+            const sampleRows = [
+                { 'Kelas': 'X 1', 'Nama Siswa': 'Ahmad Fauzi', 'Password': '100101', 'Link Foto': 'https://drive.google.com/file/d/CONTOH_ID_FOTO/view', 'Menu': 'Tidak ada', 'Ruang': 'R1', 'Sesi': '1' },
+                { 'Kelas': 'X 1', 'Nama Siswa': 'Siti Aisyah', 'Password': '100102', 'Link Foto': '', 'Menu': 'Tidak ada', 'Ruang': 'R1', 'Sesi': '1' },
+                { 'Kelas': 'XI 1', 'Nama Siswa': 'Budi Santoso', 'Password': '110101', 'Link Foto': '', 'Menu': 'Susulan', 'Ruang': 'R2', 'Sesi': '2' }
+            ];
+            const panduanRows = [
+                { 'Kolom': 'Kelas', 'Wajib': 'Ya', 'Keterangan': 'Nama kelas/rombel siswa sesuai daftar ujian (contoh: X 1, XI IPA 1).' },
+                { 'Kolom': 'Nama Siswa', 'Wajib': 'Ya', 'Keterangan': 'Nama lengkap siswa yang dipakai untuk login ujian.' },
+                { 'Kolom': 'Password', 'Wajib': 'Disarankan', 'Keterangan': 'Password atau NIS/NISN siswa untuk login (disarankan format teks agar angka 0 di depan tidak hilang).' },
+                { 'Kolom': 'Link Foto', 'Wajib': 'Opsional', 'Keterangan': 'URL foto langsung atau link Google Drive siswa; kosongkan jika belum ada.' },
+                { 'Kolom': 'Menu', 'Wajib': 'Opsional', 'Keterangan': 'Kelompok menu ujian khusus (contoh: Susulan, A, B). Isi "Tidak ada" atau kosongkan untuk siswa reguler.' },
+                { 'Kolom': 'Ruang', 'Wajib': 'Opsional', 'Keterangan': 'Kode ruang ujian untuk cetak Berita Acara & Daftar Hadir (default: R1).' },
+                { 'Kolom': 'Sesi', 'Wajib': 'Opsional', 'Keterangan': 'Nomor/kode sesi ujian (default: 1).' }
+            ];
+            exportExcelWorkbookTemplate(
+                'Template_Import_Siswa_CBT.xlsx',
+                'DataSiswa',
+                sampleRows,
+                [{ wch: 12 }, { wch: 28 }, { wch: 16 }, { wch: 46 }, { wch: 14 }, { wch: 10 }, { wch: 10 }],
+                panduanRows,
+                [{ wch: 16 }, { wch: 14 }, { wch: 68 }]
+            );
+        }
+
+        function downloadTemplateExcelGuru() {
+            const sampleRows = [
+                { 'Username': 'Dewi Puspita, S.Si', 'Mata Pelajaran': 'Biologi', 'Password': 'guru123', 'Akses': 'admin' },
+                { 'Username': 'Drs. Hendra Wijaya', 'Mata Pelajaran': 'Matematika', 'Password': 'guru456', 'Akses': 'admin' },
+                { 'Username': 'Operator CBT', 'Mata Pelajaran': 'Semua', 'Password': 'admin789', 'Akses': 'super admin' }
+            ];
+            const panduanRows = [
+                { 'Kolom': 'Username', 'Wajib': 'Ya', 'Keterangan': 'Nama/username guru atau admin yang dipakai saat login.' },
+                { 'Kolom': 'Mata Pelajaran', 'Wajib': 'Ya', 'Keterangan': 'Nama mata pelajaran yang diampu guru (atau "Semua" untuk operator/admin).' },
+                { 'Kolom': 'Password', 'Wajib': 'Ya', 'Keterangan': 'Kata sandi login akun guru/admin.' },
+                { 'Kolom': 'Akses', 'Wajib': 'Opsional', 'Keterangan': 'Isi "admin" (proktor/guru, tab Data Guru & Pengaturan disembunyikan) atau "super admin" (akses penuh). Default: admin.' }
+            ];
+            exportExcelWorkbookTemplate(
+                'Template_Import_Guru_CBT.xlsx',
+                'DataGuru',
+                sampleRows,
+                [{ wch: 26 }, { wch: 22 }, { wch: 18 }, { wch: 16 }],
+                panduanRows,
+                [{ wch: 18 }, { wch: 14 }, { wch: 74 }]
+            );
+        }
+
+        function downloadTemplateExcelSoal() {
             const samples = getImportTemplateSamples();
             const sampleRows = samples.map(s => ({
                 'No Soal': s.no,
@@ -21082,12 +21155,6 @@
                 'Kunci Jawaban': s.kunci
             }));
 
-            const ws = XLSX.utils.json_to_sheet(sampleRows);
-            ws['!cols'] = [
-                { wch: 9 }, { wch: 8 }, { wch: 48 }, { wch: 42 },
-                { wch: 24 }, { wch: 24 }, { wch: 24 }, { wch: 24 }, { wch: 24 }, { wch: 15 }
-            ];
-
             const panduanRows = [
                 { 'Bagian / Tipe': 'PG', 'Keterangan': 'Pilihan Ganda (1 jawaban benar)', 'Format Opsi': 'Isi Opsi A s/d E (bisa tambah kolom Opsi F s/d O opsional)', 'Format Kunci': '1 huruf, contoh: B' },
                 { 'Bagian / Tipe': 'PGM', 'Keterangan': 'Pilihan Ganda Majemuk (lebih dari 1 jawaban benar)', 'Format Opsi': 'Isi Opsi A s/d E (maks Opsi O)', 'Format Kunci': 'Gabungan huruf, contoh: AC atau A, C' },
@@ -21098,13 +21165,18 @@
                 { 'Bagian / Tipe': 'Link Media (Gambar)', 'Keterangan': 'URL gambar langsung atau Google Drive', 'Format Opsi': 'https://.../gambar.jpg atau https://drive.google.com/file/d/ID/view', 'Format Kunci': 'Otomatis tampil di atas/samping soal' },
                 { 'Bagian / Tipe': 'Link Media (Video/Audio)', 'Keterangan': 'URL YouTube, MP4/WebM, Drive Video, atau MP3', 'Format Opsi': 'YouTube: https://youtu.be/ID | MP4: https://.../vid.mp4 | Drive Video: .../preview', 'Format Kunci': 'Otomatis tampil sebagai pemutar video/audio' }
             ];
-            const wsPanduan = XLSX.utils.json_to_sheet(panduanRows);
-            wsPanduan['!cols'] = [{ wch: 24 }, { wch: 42 }, { wch: 52 }, { wch: 44 }];
 
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'BankSoal');
-            XLSX.utils.book_append_sheet(wb, wsPanduan, 'Panduan');
-            XLSX.writeFile(wb, 'Template_Import_Soal_CBT.xlsx');
+            exportExcelWorkbookTemplate(
+                'Template_Import_Soal_CBT.xlsx',
+                'BankSoal',
+                sampleRows,
+                [
+                    { wch: 9 }, { wch: 8 }, { wch: 48 }, { wch: 42 },
+                    { wch: 24 }, { wch: 24 }, { wch: 24 }, { wch: 24 }, { wch: 24 }, { wch: 15 }
+                ],
+                panduanRows,
+                [{ wch: 24 }, { wch: 42 }, { wch: 52 }, { wch: 44 }]
+            );
         }
 
         function createUncompressedZipBlob(entries, mimeType) {
